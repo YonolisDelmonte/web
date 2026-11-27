@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1303, Elaboración de hojas de estilos" />
+
+        <!-- Tipografias de terceros -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Nova+Flat&display=swap" rel="stylesheet" />
+
+        <!-- Mis estilos -->
+        <link rel="stylesheet" href="../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../assets/css/variables.css" />
+        <link rel="stylesheet" href="../assets/css/menu.css" />
+        <link rel="stylesheet" href="../assets/css/tranforms.css" />
+        <link rel="stylesheet" href="../assets/css/img.css" />
+        <link rel="stylesheet" href="../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../assets/css/fonts.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/hoverCss.css" /> -->
+        <link rel="stylesheet" href="../assets/css/footer.css" />
+        <link rel="stylesheet" href="../assets/css/mario.css" />
+        <link rel="stylesheet" href="../assets/css/estilos.css" />
+
+        <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+        <script src="../assets/js/mario.js" defer></script>
+
+        <title>UF1303 | Elaboración de hojas de estilos</title>
+    </head>
+
+    <body class="jsMario">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+        <main class="agua">
+            <section class="marioClass">
+                <header class="img-before portada">
+                    <h2>Aprende JavaScript con el objeto Mario</h2>
+                </header>
+                <article class="game">
+                    <h3>Escenario de Mario</h3>
+                    <div id="escenario" class="escenario">
+                        <figure class="mario" id="mario">
+                            <img src="../assets/img/super-mario-bross.webp" alt="Mario Bros" draggable="false" />
+                            <figcaption>Mario</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <article class="controles movimiento">
+                    <h3>Movimiento</h3>
+                    <ul class="lista-botones">
+                        <li><button class="btn" id="btnAvanzar">Avanzar</button></li>
+                        <li><button class="btn" id="btnRetroceder">Retroceder</button></li>
+                        <li><button class="btn" id="btnSaltar">Saltar</button></li>
+                    </ul>
+                </article>
+
+                <article class="controles transformaciones">
+                    <h3>Transformaciones</h3>
+                    <ul class="lista-botones">
+                        <li><button class="btn" id="btnAumentar">Aumentar</button></li>
+                        <li><button class="btn" id="btnEncoger">Encoger</button></li>
+                        <li><button class="btn" id="btnRotar">Rotar</button></li>
+                        <li><button class="btn" id="btnDuplicar">Duplicar Mario</button></li>
+                        <li><button class="btn btn-reset" id="btnReset">Reiniciar</button></li>
+                    </ul>
+                </article>
+
+                <article id="galeria-mario">
+                    <h3>Galería de Mario</h3>
+                    <output id="info" class="info">¡Listo! Mario está esperando órdenes.</output>
+                    <ul class="galeria">
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+        </main>
+        <!-- <footer id="footer"></footer> -->
+        <footer id="footer" class="news-footer"></footer>
+        <script>
+            $(function () {
+                $("#header").load("../layouts/header.html");
+                $("#menu").load("../layouts/menu.html");
+                $("#footer").load("../layouts/footer.html");
+            });
+        </script>
+    </body>
+</html>

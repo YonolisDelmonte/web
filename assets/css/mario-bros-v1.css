@@ -1,0 +1,164 @@
+@charset "UTF-8";
+
+:root {
+    --galeria-mario-1: url("../img/marioBros/mario.webp");
+    --galeria-mario-2: url("../img/marioBros/luigi.webp");
+    --galeria-mario-3: url("../img/marioBros/yoshi.webp");
+    --galeria-mario-4: url("../img/marioBros/bowser.webp");
+    --galeria-mario-5: url("../img/marioBros/wario.webp");
+    --galeria-mario-6: url("../img/marioBros/king-boo.webp");
+    --galeria-mario-7: url("../img/marioBros/setaAzul.webp");
+    --galeria-mario-8: url("../img/marioBros/lakitu.webp");
+}
+
+/* CSS mínimo de apoyo: integra o sustituye por el de tu proyecto */
+
+/* ---------- Escenario (se usará en versiones posteriores) ---------- */
+
+body.jsMario {
+    & main > section.marioClass {
+        article.game {
+            .escenario {
+                /* position: relative; */
+                /* height: 180px; */
+                /* border: 2px solid #333; */
+                /* overflow: hidden; */
+                position: relative;
+                overflow: hidden;
+                height: 40dvh;
+                border: 4px solid #333;
+                border-radius: 10px;
+
+                background: linear-gradient(to bottom, #87ceeb 0%, #c9f0ff 70%, #72c472 70%, #319447 100%);
+
+                /* SOLO el Mario del escenario */
+                .mario {
+                    position: absolute;
+                    left: 2em;
+                    bottom: 0;
+                    margin: 0;
+
+                    img {
+                        width: 100px;
+                        display: block;
+                    }
+                }
+            }
+        }
+        article#galeria-mario {
+            margin-bottom: 25vh;
+            ul {
+                /* display: flex; */
+                /* flex-wrap: wrap; */
+                /* justify-content: space-between; */
+                /* gap: 1rem; */
+                li {
+                    figure {
+                        margin: 0;
+                        border: 2px solid #333;
+                        border-radius: 8px;
+                        display: flex;
+                        /* el figcaption queda abajo */
+                        align-items: flex-end;
+                        overflow: hidden;
+
+                        &:before {
+                            /* Sobreescribe cover de .img-before */
+                            background-size: contain;
+                        }
+
+                        figcaption {
+                            width: 100%;
+                            padding-left: 1em;
+                            /* text-align: center; */
+                            font-size: 0.85rem;
+                            background: #00000080;
+                            color: white;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+body.jsMario {
+    & main > section.marioClass {
+        & article#galeria-mario {
+            output {
+                display: block;
+                padding: 2em 0;
+            }
+        }
+    }
+}
+
+/* Ejercicio 1b */
+body.jsMario {
+    & main > section.marioClass {
+        article#galeria-mario {
+            ul.galeria.personajes {
+                & li {
+                    flex: 0 auto;
+                    figure {
+                        &:before {
+                            top: 5%;
+                            left: 5%;
+                            width: 90%;
+                            height: 90%;
+                        }
+                    }
+                }
+
+                li:nth-child(1) figure::before {
+                    background-image: var(--galeria-mario-1);
+                }
+                li:nth-child(2) figure::before {
+                    background-image: var(--galeria-mario-2);
+                }
+                li:nth-child(3) figure::before {
+                    background-image: var(--galeria-mario-3);
+                }
+                li:nth-child(4) figure::before {
+                    background-image: var(--galeria-mario-4);
+                }
+                li:nth-child(5) figure::before {
+                    background-image: var(--galeria-mario-5);
+                }
+                li:nth-child(6) figure::before {
+                    background-image: var(--galeria-mario-6);
+                }
+                li:nth-child(7) figure::before {
+                    background-image: var(--galeria-mario-7);
+                }
+                li:nth-child(8) figure::before {
+                    background-image: var(--galeria-mario-8);
+                }
+            }
+        }
+    }
+}
+
+body.jsMario {
+    & main > section.marioClass {
+        article#paleta-colores {
+            ul.paleta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0;
+                list-style: none;
+
+                li {
+                    padding: 0.5em 1em;
+                    border: 2px solid #333;
+                    border-radius: 5px;
+                    text-align: center;
+                    color: white;
+                    text-shadow: 1px 1px 2px black;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}
