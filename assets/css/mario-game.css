@@ -409,33 +409,209 @@ body.jsMario {
 }
 
 /* =====================================================
-   4. DISEÑO RESPONSIVE
+   4. DISEÑO RESPONSIVE (móvil: todo visible sin hacer scroll)
    ===================================================== */
+
+/* ---------- Móvil en vertical: escenario arriba, botones debajo ---------- */
 
 @media (max-width: 600px) {
     :root {
         --alto-suelo: 48px;
     }
 
-    body.jsMario {
-        main > section.marioClass {
-            article.game {
-                .escenario .hud {
-                    flex-direction: column;
+    body.jsMario main > section.marioClass {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto auto auto;
+        height: calc(100vh - var(--alto-menu));
+        height: calc(100dvh - var(--alto-menu));
+        margin-bottom: 0;
+
+        /* Sin portada: ocupa mucho y no aporta al jugar */
+        & > header.portada {
+            display: none;
+        }
+
+        /* Los títulos siguen para lectores de pantalla, pero no ocupan sitio */
+        article.game h3,
+        article.controles h3 {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        /* Escenario a todo el ancho y alto disponible */
+        article.game {
+            display: flex;
+            min-height: 0;
+            padding: 0;
+        }
+
+        article.game .escenario {
+            flex: 1;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            margin-inline: 0;
+
+            /* Marcadores más pequeños */
+            .hud {
+                flex-direction: column;
+                gap: 0.4em;
+                padding: 0.5em;
+
+                output.info {
+                    font-size: 0.8rem;
+                    padding: 0.35em 0.6em;
+                }
+
+                .marcadores {
+                    justify-content: flex-start;
+                    gap: 0.1em 0.9em;
+                }
+
+                .marcador {
+                    font-size: 0.95rem;
                 }
             }
 
-            article.controles {
-                padding: 1em;
+            /* Personajes y monedas a escala de móvil */
+            .mario img {
+                width: 64px;
+            }
 
-                .lista-botones {
-                    gap: 8px;
+            .mario figcaption {
+                font-size: 0.7rem;
+            }
+
+            .moneda {
+                width: 26px;
+                height: 26px;
+            }
+
+            .final .btn {
+                padding: 10px 20px;
+            }
+        }
+
+        /* Botones compactos */
+        article.controles {
+            margin-top: 0;
+            padding: 0.4em 0.5em;
+            border-width: 1px 0 0;
+            border-radius: 0;
+
+            &.transformaciones {
+                margin-top: 0;
+            }
+
+            .lista-botones {
+                justify-content: center;
+                gap: 6px;
+            }
+        }
+
+        article.controles .lista-botones li .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+            touch-action: manipulation; /* evita el zoom por doble toque */
+        }
+    }
+}
+
+/* ---------- Móvil en horizontal: escenario a la izquierda, botones a la derecha ---------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    :root {
+        --alto-suelo: 40px;
+    }
+
+    body.jsMario main > section.marioClass {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        grid-template-rows: repeat(3, auto);
+        align-content: center;
+        height: calc(100vh - var(--alto-menu));
+        height: calc(100dvh - var(--alto-menu));
+        margin-bottom: 0;
+
+        & > header.portada {
+            display: none;
+        }
+
+        article.game h3,
+        article.controles h3 {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        /* El escenario ocupa toda la columna izquierda */
+        article.game {
+            display: flex;
+            grid-column: 1;
+            grid-row: 1 / span 3;
+            min-height: 0;
+            padding: 0;
+        }
+
+        article.game .escenario {
+            flex: 1;
+            width: 100%;
+            height: auto;
+            margin-inline: 0;
+
+            .hud {
+                padding: 0.4em 0.6em;
+
+                output.info {
+                    font-size: 0.75rem;
+                    padding: 0.3em 0.5em;
                 }
 
-                .btn {
-                    padding: 10px 14px;
+                .marcador {
+                    font-size: 0.85rem;
                 }
             }
+
+            .mario img {
+                width: 56px;
+            }
+
+            .moneda {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        /* Los tres grupos de botones, apilados a la derecha */
+        article.controles {
+            grid-column: 2;
+            margin-top: 0;
+            padding: 0.35em 0.5em;
+            border-width: 0 0 0 1px;
+            border-radius: 0;
+
+            &.transformaciones {
+                margin-top: 0;
+            }
+
+            .lista-botones {
+                gap: 5px;
+            }
+        }
+
+        article.controles .lista-botones li .btn {
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+            touch-action: manipulation;
         }
     }
 }
