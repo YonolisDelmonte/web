@@ -1,231 +1,134 @@
 import { CONFIG } from "./config.js";
+import { Mario } from "./Mario.js";
+import { Moneda } from "./Moneda.js";
 
 // ===================================
-// CLASE MARIO
-// Solo sabe cosas sobre SÍ MISMO: su posición, su tamaño, sus vidas...
-// No conoce la lista de personajes ni la de monedas: de eso se encarga Juego.
-// Depende de: CONFIG (config.js)
+// CLASE JUEGO
+// Es el "director": guarda el estado (qué personajes y monedas hay)
+// y coordina a Mario y Moneda. Antes eran variables globales sueltas.
+// Depende de: CONFIG, Mario, Moneda
 // ===================================
 
-export class Mario {
-    constructor(nombre, sprite, escenario) {
-        this.nombre = nombre;
-        this.sprite = sprite;
+export class Juego {
+    constructor(escenario) {
         this.escenario = escenario;
 
-        this.vidas = 3;
-        this.monedas = 0;
-        this.x = 20;
-        this.scale = 1;
-        this.rotation = 0;
+        this.marios = []; // todos los personajes
+        this.marioActivo = null; // el que recibe las órdenes
+        this.contadorMario = 0; // para elegir el siguiente nombre y sprite
 
-        // Crear elemento HTML
-        this.elemento = document.createElement("figure");
-        this.elemento.className = "mario";
-        this.elemento.innerHTML = `
-            <img
-                src="${CONFIG.RUTA_IMG}${this.sprite}"
-                alt="${this.nombre}"
-                draggable="false"
-            >
-            <figcaption>${this.nombre}</figcaption>
-        `;
+        this.monedas = []; // monedas que hay ahora en el escenario
+        this.totalMonedas = 0; // monedas recogidas entre todos
 
-        // Insertar Mario en el escenario
-        this.escenario.appendChild(this.elemento);
-
-        // Actualizar posición
-        this.actualizar();
+        this.marcador = document.querySelector("#contadorMonedas");
     }
 
     // ===================================
-    // VIDAS (getter y setter)
+    // ARRANQUE
     // ===================================
 
-    get vidas() {
-        return this._vidas;
-    }
-
-    set vidas(valor) {
-        if (typeof valor !== "number") {
-            return;
-        }
-        this._vidas = Math.max(0, valor);
+    iniciar() {
+        this.generarMonedas();
+        this.bucle();
     }
 
     // ===================================
-    // ACTUALIZAR: lleva los datos al HTML
+    // PERSONAJES
     // ===================================
 
-    actualizar() {
-        this.elemento.style.left = this.x + "px";
+    crearMario() {
+        // Siguiente personaje de la lista (vuelve al principio al acabar)
+        const indice = this.contadorMario % CONFIG.NOMBRES.length;
+        const nombre = CONFIG.NOMBRES[indice];
+        const sprite = CONFIG.SPRITES[indice];
 
-        this.elemento.style.transform = `
-            scale(${this.scale})
-            rotate(${this.rotation}deg)
-        `;
-    }
+        const nuevoMario = new Mario(nombre, sprite, this.escenario);
 
-    // ===================================
-    // MOVIMIENTO
-    // ===================================
+        this.registrar(nuevoMario);
+        this.contadorMario++;
 
-    avanzar(velocidad = 500) {
-        const maxX = this.escenario.clientWidth - this.elemento.offsetWidth;
+        nuevoMario.mostrarMensaje(`${nombre} ha sido creado.`);
 
-        /*
-        if (this.x >= maxX) {
-            this.perderVida();
-            return;
-        }
-        */
-
-        // Cuando llega al límite, se detiene
-        this.x = Math.min(this.x + 100, maxX);
-
-        this.elemento.style.transition = `left ${velocidad}ms ease`;
-
-        this.actualizar();
-
-        this.mostrarMensaje(`${this.nombre} avanza.`);
-    }
-
-    retroceder(velocidad = 500) {
-        this.x = Math.max(this.x - 100, 0);
-
-        this.elemento.style.transition = `left ${velocidad}ms ease`;
-
-        this.actualizar();
-
-        this.mostrarMensaje(`${this.nombre} retrocede.`);
-    }
-
-    saltar() {
-        this.elemento.classList.remove("saltando");
-
-        // Reiniciar animación
-        void this.elemento.offsetWidth;
-
-        this.elemento.classList.add("saltando");
-
-        setTimeout(() => {
-            this.elemento.classList.remove("saltando");
-        }, 700);
-
-        this.mostrarMensaje(`${this.nombre} salta.`);
-    }
-
-    // ===================================
-    // TRANSFORMACIONES
-    // ===================================
-
-    aumentar() {
-        this.scale += 0.2;
-
-        this.actualizar();
-
-        this.mostrarMensaje(`${this.nombre} aumenta de tamaño.`);
-    }
-
-    encoger() {
-        this.scale = Math.max(0.4, this.scale - 0.2);
-
-        this.actualizar();
-
-        this.mostrarMensaje(`${this.nombre} se encoge.`);
-    }
-
-    rotar(grados = 45) {
-        this.rotation += grados;
-
-        this.actualizar();
-
-        this.mostrarMensaje(`${this.nombre} rota ${grados} grados.`);
-    }
-
-    reiniciar() {
-        this.x = 20;
-        this.scale = 1;
-        this.rotation = 0;
-
-        this.actualizar();
-
-        this.mostrarMensaje(`${this.nombre} vuelve a su posición inicial.`);
+        return nuevoMario;
     }
 
     /**
-     * Crea una copia de este personaje y la DEVUELVE.
-     * Quien la reciba (Juego) decide qué hacer con ella:
-     * Mario no toca ninguna lista global.
+     * Guarda el personaje en la lista y lo convierte en el activo
      */
-    duplicar() {
-        const clon = new Mario(this.nombre + " clon", this.sprite, this.escenario);
+    registrar(mario) {
+        this.marios.push(mario);
+        this.marioActivo = mario;
+    }
 
-        clon.x = this.x + 100;
-        clon.scale = this.scale;
-        clon.rotation = this.rotation;
-        clon.actualizar();
+    cambiarMarioActivo() {
+        if (this.marios.length === 0) return;
 
-        this.mostrarMensaje(`${this.nombre} se ha duplicado.`);
+        const indice = (this.marios.indexOf(this.marioActivo) + 1) % this.marios.length;
 
-        return clon;
+        this.marioActivo = this.marios[indice];
+        this.marioActivo.mostrarMensaje(`${this.marioActivo.nombre} es ahora el personaje activo.`);
+    }
+
+    duplicarActivo() {
+        if (!this.marioActivo) return;
+
+        this.registrar(this.marioActivo.duplicar());
     }
 
     // ===================================
-    // MENSAJES Y VIDAS
+    // MONEDAS
     // ===================================
 
-    mostrarMensaje(texto) {
-        document.querySelector("#info").textContent = texto;
-    }
-
-    perderVida() {
-        this.vidas--;
-
-        if (this.vidas === 0) {
-            this.mostrarMensaje(`${this.nombre} ha perdido todas sus vidas!`);
-        } else {
-            this.mostrarMensaje(`${this.nombre} pierde una vida. Le quedan ${this.vidas}`);
+    generarMonedas(cantidad = CONFIG.CANTIDAD_MONEDAS) {
+        for (let i = 0; i < cantidad; i++) {
+            this.monedas.push(new Moneda(this.escenario));
         }
+    }
+
+    recogerMoneda(mario, moneda) {
+        mario.cogerMoneda(moneda);
+
+        this.monedas = this.monedas.filter((m) => m !== moneda);
+
+        this.totalMonedas++;
+        this.marcador.textContent = this.totalMonedas;
+
+        let mensaje = `${mario.nombre} coge una moneda (lleva ${mario.monedas}).`;
+
+        // Si era la última, programamos una tanda nueva
+        if (this.monedas.length === 0) {
+            mensaje += " ¡Era la última! Aparecen monedas nuevas.";
+            setTimeout(() => this.generarMonedas(), 800);
+        }
+
+        mario.mostrarMensaje(mensaje);
     }
 
     // ===================================
     // COLISIONES
     // ===================================
 
-    /**
-     * Rectángulo (en coordenadas de pantalla) que ocupa Mario.
-     * getBoundingClientRect() tiene en cuenta la posición actual, el salto,
-     * la escala y la rotación, aunque estén en plena animación.
-     * Se reduce un 15 % por cada lado para que el choque sea más justo.
-     */
-    obtenerZonaColision() {
-        const r = this.elemento.getBoundingClientRect();
-        const margenX = r.width * 0.15;
-        const margenY = r.height * 0.15;
+    comprobarColisiones() {
+        // [...] copia el array: recogerMoneda() lo modifica mientras lo recorremos
+        for (const moneda of [...this.monedas]) {
+            if (moneda.recogida) continue;
 
-        return {
-            left: r.left + margenX,
-            right: r.right - margenX,
-            top: r.top + margenY,
-            bottom: r.bottom - margenY,
-        };
+            const rectMoneda = moneda.elemento.getBoundingClientRect();
+            const mario = this.marios.find((m) => m.toca(rectMoneda));
+
+            if (mario) {
+                this.recogerMoneda(mario, moneda);
+            }
+        }
     }
 
     /**
-     * ¿Está Mario tocando este rectángulo?
+     * Bucle del juego: se repite en cada fotograma.
+     * Hace falta porque Mario se mueve con una transición CSS y salta
+     * con una animación: su posición real cambia sin que el código lo note.
      */
-    toca(rectangulo) {
-        const m = this.obtenerZonaColision();
-
-        return m.left < rectangulo.right && m.right > rectangulo.left && m.top < rectangulo.bottom && m.bottom > rectangulo.top;
-    }
-
-    /**
-     * Mario se queda con la moneda: suma una y le dice a la moneda que desaparezca.
-     */
-    cogerMoneda(moneda) {
-        this.monedas++;
-        moneda.recoger();
+    bucle() {
+        this.comprobarColisiones();
+        requestAnimationFrame(() => this.bucle());
     }
 }

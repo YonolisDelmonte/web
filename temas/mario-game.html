@@ -30,7 +30,8 @@
         <link rel="stylesheet" href="../assets/css/mario-game.css" />
 
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-        <script src="../assets/js/mario/main.js" defer></script>
+
+        <script type="module" src="../assets/js/mario/main.js" sefer></script>
 
         <title>UF1303 | Elaboración de hojas de estilos</title>
     </head>
@@ -41,10 +42,8 @@
         <main class="agua">
             <section class="marioClass">
                 <header class="img-before portada">
-                    <h2>Aprende POO con Mario</h2>
+                    <h2>Aprende JavaScript con el objeto Mario</h2>
                 </header>
-
-                <!-- ESCENARIO -->
                 <article class="game">
                     <h3>Escenario de Mario</h3>
 
@@ -79,61 +78,41 @@
                     </ul>
                 </article>
 
-                <!-- MOVIMIENTO -->
                 <article class="controles movimiento">
                     <h3>Movimiento</h3>
-
                     <ul class="lista-botones">
-                        <li>
-                            <button class="btn" id="btnAvanzar">Avanzar</button>
-                        </li>
-
-                        <li>
-                            <button class="btn" id="btnRetroceder">Retroceder</button>
-                        </li>
-
-                        <li>
-                            <button class="btn" id="btnSaltar">Saltar</button>
-                        </li>
+                        <li><button class="btn" id="btnAvanzar">Avanzar</button></li>
+                        <li><button class="btn" id="btnRetroceder">Retroceder</button></li>
+                        <li><button class="btn" id="btnSaltar">Saltar</button></li>
                     </ul>
                 </article>
 
-                <!-- TRANSFORMACIONES -->
                 <article class="controles transformaciones">
                     <h3>Transformaciones</h3>
-
                     <ul class="lista-botones">
-                        <li>
-                            <button class="btn" id="btnAumentar">Aumentar</button>
-                        </li>
-
-                        <li>
-                            <button class="btn" id="btnEncoger">Encoger</button>
-                        </li>
-
-                        <li>
-                            <button class="btn" id="btnRotar">Rotar</button>
-                        </li>
-
-                        <li>
-                            <button class="btn" id="btnDuplicar">Duplicar Mario</button>
-                        </li>
-
-                        <li>
-                            <button class="btn btn-reset" id="btnReset">Reiniciar</button>
-                        </li>
+                        <li><button class="btn" id="btnAumentar">Aumentar</button></li>
+                        <li><button class="btn" id="btnEncoger">Encoger</button></li>
+                        <li><button class="btn" id="btnRotar">Rotar</button></li>
+                        <li><button class="btn" id="btnDuplicar">Duplicar Mario</button></li>
+                        <li><button class="btn btn-reset" id="btnReset">Reiniciar</button></li>
                     </ul>
                 </article>
             </section>
         </main>
         <!-- <footer id="footer"></footer> -->
         <footer id="footer" class="news-footer"></footer>
-        <script>
-            $(function () {
-                $("#header").load("../layouts/header.html");
-                $("#menu").load("../layouts/menu.html");
-                $("#footer").load("../layouts/footer.html");
-            });
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([includeHTML("#header", "../layouts/header.html"), includeHTML("#menu", "../layouts/menu.html"), includeHTML("#footer", "../layouts/footer.html")]);
         </script>
     </body>
 </html>

@@ -1,4 +1,4 @@
-import { Juego } from "Juego.js";
+import { Juego } from "./Juego.js";
 import { iniciarControles } from "./controles.js";
 
 // ===================================
