@@ -162,6 +162,76 @@ body.jsMario {
                             opacity: 0;
                         }
                     }
+
+                    /* Agrupa los marcadores del panel superior */
+                    .hud .marcadores {
+                        display: flex;
+                        flex-wrap: wrap;
+                        justify-content: flex-end;
+                        gap: 0.25em 1.2em;
+                    }
+
+                    /* Cartel de Victory / Game Over */
+                    .final {
+                        position: absolute;
+                        inset: 0;
+                        z-index: 100;
+
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 1.5rem;
+
+                        background: rgba(0, 0, 0, 0.75);
+                        text-align: center;
+
+                        &[hidden] {
+                            display: none;
+                        }
+
+                        h2 {
+                            margin: 0;
+                            font-size: clamp(2.5rem, 8vw, 5rem);
+                            text-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+                        }
+
+                        &.victory h2 {
+                            color: #ffd700;
+                        }
+
+                        &.gameover h2 {
+                            color: #ff4d4d;
+                        }
+
+                        /* El botón está fuera de .lista-botones, así que lleva su propio estilo */
+                        .btn {
+                            font: inherit;
+                            font-weight: 700;
+                            color: #fff;
+
+                            padding: 10px 24px;
+                            border: none;
+                            border-radius: 999px;
+                            background: linear-gradient(var(--color-rojo-bros-base), var(--color-rojo-bros-oscuro));
+                            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+                            cursor: pointer;
+
+                            &:hover {
+                                filter: brightness(1.1);
+                            }
+
+                            &:active {
+                                transform: translateY(3px);
+                                box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+                            }
+
+                            &:focus-visible {
+                                outline: 3px solid gold;
+                                outline-offset: 3px;
+                            }
+                        }
+                    }
                 }
             }
 

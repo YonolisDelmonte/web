@@ -25,6 +25,11 @@ export const CONFIG = {
     // Monedas que aparecen en cada tanda
     CANTIDAD_MONEDAS: 8,
 
+    // Reto: conseguir MONEDAS_RETO monedas en TIEMPO_RETO segundos o pierdes una vida
+    VIDAS: 3,
+    TIEMPO_RETO: 30,
+    MONEDAS_RETO: 15,
+
     // Duración (ms) de la transición al avanzar o retroceder
     VELOCIDAD: 800,
 };
