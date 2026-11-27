@@ -16,6 +16,12 @@
     --cielo-alto: #3f9cf0;
     --cielo-bajo: #bfe4ff;
     --alto-suelo: 64px; /* altura de la fila de ladrillos (múltiplo de 2) */
+    --alto-menu: 3.5rem; /* menú fijo de la web (ver estilos.css) */
+}
+
+/* Evita el scroll horizontal: 100vw incluye la barra de scroll en escritorio */
+body.jsMario {
+    overflow-x: clip;
 }
 
 /* =====================================================
@@ -27,6 +33,11 @@ body.jsMario {
         /* Sección principal de Mario */
         & > section.marioClass {
             margin-bottom: 25vh;
+
+            /* "body main { display: flex }" de estilos.css (escritorio)
+               encogía la sección: se fuerza el ancho completo */
+            width: 100%;
+            min-width: 0;
 
             /* ---------------------------------------------
                2.1. PORTADA
@@ -53,8 +64,9 @@ body.jsMario {
 
                     /* Ocupa toda la pantalla, aunque su contenedor sea más estrecho */
                     width: 100vw;
-                    height: 100vh;
+                    height: calc(100dvh - var(--alto-menu));
                     margin-inline: calc(50% - 50vw);
+                    scroll-margin-top: var(--alto-menu);
 
                     /* Cielo azul con tres nubes */
                     background: radial-gradient(ellipse 90px 28px at 18% 20%, #fff 70%, transparent 72%), radial-gradient(ellipse 120px 34px at 62% 12%, #fff 70%, transparent 72%), radial-gradient(ellipse 80px 24px at 85% 30%, #fff 70%, transparent 72%), linear-gradient(to bottom, var(--cielo-alto) 0%, var(--cielo-bajo) 100%);
@@ -74,7 +86,7 @@ body.jsMario {
                         image-rendering: pixelated;
                     }
 
-                    /* Panel superior: mensajes y marcador */
+                    /* Panel superior: mensajes y marcadores */
                     .hud {
                         position: absolute;
                         inset: 0 0 auto 0;
@@ -96,6 +108,14 @@ body.jsMario {
                             background: rgba(0, 0, 0, 0.45);
                         }
 
+                        /* Agrupa los marcadores (monedas, tiempo, reto, vidas) */
+                        .marcadores {
+                            display: flex;
+                            flex-wrap: wrap;
+                            justify-content: flex-end;
+                            gap: 0.25em 1.2em;
+                        }
+
                         .marcador {
                             margin: 0;
                             font-size: 1.4rem;
@@ -103,6 +123,11 @@ body.jsMario {
                             color: #fff;
                             white-space: nowrap;
                             text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+
+                            /* estilos.css pinta los span de rojo: aquí heredan el blanco */
+                            span {
+                                color: inherit;
+                            }
                         }
                     }
 
@@ -163,14 +188,6 @@ body.jsMario {
                         }
                     }
 
-                    /* Agrupa los marcadores del panel superior */
-                    .hud .marcadores {
-                        display: flex;
-                        flex-wrap: wrap;
-                        justify-content: flex-end;
-                        gap: 0.25em 1.2em;
-                    }
-
                     /* Cartel de Victory / Game Over */
                     .final {
                         position: absolute;
@@ -204,7 +221,7 @@ body.jsMario {
                             color: #ff4d4d;
                         }
 
-                        /* El botón está fuera de .lista-botones, así que lleva su propio estilo */
+                        /* El botón está fuera de .lista-botones: lleva su propio estilo */
                         .btn {
                             font: inherit;
                             font-weight: 700;
