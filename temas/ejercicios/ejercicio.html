@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1303, Elaboración de hojas de estilos" />
+
+        <!-- Tipografias de terceros -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Nova+Flat&display=swap" rel="stylesheet" />
+
+        <!-- Mis estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/variables.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/tranforms.css" />
+        <link rel="stylesheet" href="../../assets/css/img.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/fonts.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/hoverCss.css" /> -->
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+
+        <link rel="stylesheet" href="../../assets/css/ejercicios.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/mario-game.css" />
+
+        <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+        <script type="module" src="../../assets/js/ejercicios/mates-01.js"></script>
+
+        <title>UF1303 | Elaboración de hojas de estilos</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios JavaScript</h2>
+                </header>
+
+                <!-- ESCENARIO -->
+                <article class="cuestionario">
+                    <h3>Ejercicios con Calculos.js</h3>
+
+                    <section class="problema">
+                        <h4>1. Área de un círculo</h4>
+                        <p class="formula">A = π · r²</p>
+                        <p class="usa">Usa <code>potencia</code>, <code>multiplicar</code> y la constante <code>PI</code>.</p>
+                        <form id="formCirculo">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="radioCirculo">Radio</label>
+                                        <input type="number" id="radioCirculo" name="radioCirculo" min="1" step="any" required="" inputmode="decimal" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+                            <p class="botones">
+                                <button type="submit">Calcular área</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-01" role="status"></output>
+                        </form>
+                    </section>
+
+                    <section class="problema">
+                        <h4>2.- Teorema de Pitágoras</h4>
+                        <p class="formula">c = √(a² + b²)</p>
+                        <p class="usa">Usa <code>potencia</code>, <code>sumar</code> y <code>raizCuadrada</code>.</p>
+                        <form id="formPitagoras">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="catetoA">Introduzca el valor del cateto A</label>
+                                        <input type="number" name="catetoA" id="catetoA" min="1" />
+                                    </li>
+                                    <li>
+                                        <label for="catetoB">Introduzca el valor del cateto B</label>
+                                        <input type="number" name="catetoB" id="catetoB" min="1" />
+                                    </li>
+                                </ul>
+                                <p class="botones">
+                                    <button type="submit">Calcular hipotenusa</button>
+                                    <button type="reset" class="secundario">Borrar</button>
+                                </p>
+                                <output id="mates-01" role="status"></output>
+                            </fieldset>
+                        </form>
+                        <output id="mates-02"></output>
+                    </section>
+
+                    <section class="problema">
+                        <h4>3.- Ecuacion de Segundo grado</h4>
+                        <p class="formula">c = √(a² + b²)</p>
+                        <p class="usa">Usa <code>potencia</code>, <code>multiplicar</code>, <code>restar</code>, <code>sumar</code>, <code>dividir</code> y <code>raizCuadrada</code>.</p>
+                        <form id="segundoGrado">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="numero1">Introduzca el valor del cateto A</label>
+                                        <input type="number" name="numero1" id="numero1" min="1" />
+                                    </li>
+                                    <li>
+                                        <label for="numero2">Introduzca el valor del cateto B</label>
+                                        <input type="number" name="numero2" id="numero2" max="-1" />
+                                    </li>
+                                    <li>
+                                        <label for="numero3">Introduzca el valor del cateto B</label>
+                                        <input type="number" name="numero3" id="numero3" min="1" />
+                                    </li>
+                                </ul>
+                                <p class="botones">
+                                    <button type="submit">Calcular la raíz</button>
+                                    <button type="reset" class="secundario">Borrar</button>
+                                </p>
+                                <output id="mates-03" role="status"></output>
+                            </fieldset>
+                        </form>
+                    </section>
+                </article>
+            </section>
+        </main>
+
+        <footer id="footer" class="news-footer"></footer>
+
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([includeHTML("#header", "../../layouts/header.html"), includeHTML("#menu", "../../layouts/menu.html"), includeHTML("#footer", "../../layouts/footer.html")]);
+        </script>
+    </body>
+</html>

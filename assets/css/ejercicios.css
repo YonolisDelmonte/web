@@ -1,0 +1,161 @@
+/* ejercicios.css — ejercicios de repaso (página de matemáticas).
+   Todo está acotado a .ejercicios-js para no chocar con las hojas de la web.
+   Usa currentColor y opacidad: se adapta al color de texto y fondo del sitio. */
+
+.ejercicios-js {
+    --ej-acento: #2f5fc4;
+    --ej-error: #b83232;
+    --ej-borde: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.ejercicios-js .cuestionario {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding-inline: 1rem;
+}
+.ejercicios-js .cuestionario h3 {
+    margin: 0.6rem 0 0.4rem;
+}
+.ejercicios-js .intro {
+    margin-top: 0;
+    opacity: 0.8;
+}
+.ejercicios-js code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--ej-acento) 14%, transparent);
+}
+
+/* Índice de problemas */
+.ejercicios-js .indice-mates ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+.ejercicios-js .indice-mates a {
+    display: block;
+    padding: 0.35rem 0.8rem;
+    color: inherit;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 2px solid var(--ej-borde);
+    border-radius: 99px;
+}
+.ejercicios-js .indice-mates a:hover,
+.ejercicios-js .indice-mates a:focus-visible {
+    border-color: var(--ej-acento);
+}
+
+/* Cada problema es una tarjeta */
+.ejercicios-js .problema {
+    margin: 1.5rem 0;
+    padding: clamp(1rem, 4vw, 1.6rem);
+    border: 2px solid var(--ej-borde);
+    border-radius: 14px;
+    scroll-margin-top: 1rem;
+}
+.ejercicios-js .problema h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+}
+.ejercicios-js .formula {
+    display: inline-block;
+    margin: 0.2rem 0;
+    padding: 0.35rem 0.9rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    border: 1px dashed var(--ej-borde);
+    border-radius: 8px;
+}
+.ejercicios-js .usa {
+    margin: 0.5rem 0 1rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Formulario */
+.ejercicios-js .problema fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.ejercicios-js .problema legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+.ejercicios-js .campo {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.7rem 0;
+}
+.ejercicios-js .campo label {
+    font-weight: 600;
+}
+.ejercicios-js .campo input {
+    width: 100%;
+    max-width: 18rem;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 2px solid var(--ej-borde);
+    border-radius: 8px;
+}
+.ejercicios-js .campo input:focus-visible {
+    outline: 3px solid var(--ej-acento);
+    outline-offset: 1px;
+    border-color: var(--ej-acento);
+}
+.ejercicios-js .campo input:user-invalid {
+    border-color: var(--ej-error);
+}
+.ejercicios-js .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+}
+.ejercicios-js .problema button {
+    padding: 0.55rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--ej-acento);
+    border: 2px solid var(--ej-acento);
+    border-radius: 9px;
+    cursor: pointer;
+}
+.ejercicios-js .problema button.secundario {
+    color: var(--ej-acento);
+    background: transparent;
+}
+.ejercicios-js .problema button:focus-visible {
+    outline: 3px solid var(--ej-acento);
+    outline-offset: 2px;
+}
+
+/* Resultado */
+.ejercicios-js .problema output {
+    display: block;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    border-left: 4px solid var(--ej-acento);
+    border-radius: 0 8px 8px 0;
+    background: color-mix(in srgb, var(--ej-acento) 10%, transparent);
+}
+.ejercicios-js .problema output:empty {
+    display: none;
+}
+.ejercicios-js .problema output.error {
+    color: var(--ej-error);
+    border-left-color: var(--ej-error);
+    background: color-mix(in srgb, var(--ej-error) 10%, transparent);
+}
