@@ -1,0 +1,266 @@
+/* ─────────────────────────────────────────────────────────────
+   marioValidaciones.css — Estética retro de 8 bits para
+   assets/js/formularios/marioValidaciones/marioValidaciones.js
+   Fuente de píxeles: "Press Start 2P" (Google Fonts, licencia OFL).
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+    --juego-fuente: "Press Start 2P", ui-monospace, monospace;
+    --juego-azul: #1b1f6b;
+    --juego-amarillo: #ffc61a;
+    --juego-blanco: #fff;
+    --juego-rojo: #e8283c;
+    --juego-verde: #2ecc71;
+    --juego-sombra: 3px 3px 0 #000;
+}
+
+/* ========== Marcador fijo: vidas, puntos y sonido ========== */
+
+.juego-marcador {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    font-family: var(--juego-fuente);
+    font-size: 11px;
+    color: var(--juego-blanco);
+    background: var(--juego-azul);
+    border: 4px solid var(--juego-blanco);
+    box-shadow:
+        0 0 0 4px #000,
+        6px 6px 0 4px rgba(0, 0, 0, 0.35);
+    image-rendering: pixelated;
+}
+
+.juego-corazones {
+    display: flex;
+    gap: 6px;
+}
+
+.juego-corazon {
+    display: inline-block;
+    line-height: 0;
+    animation: juego-latido 1.2s steps(2) infinite;
+}
+
+/* Corazón perdido: gris y sin latido */
+.juego-corazon.perdido {
+    filter: grayscale(1) brightness(0.55);
+    animation: none;
+}
+
+.juego-puntos {
+    text-shadow: var(--juego-sombra);
+    letter-spacing: 1px;
+}
+
+.juego-sonido {
+    font: inherit;
+    font-size: 9px;
+    color: var(--juego-azul);
+    background: var(--juego-amarillo);
+    border: 3px solid #000;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+.juego-sonido[aria-pressed="false"] {
+    background: #9aa0a6;
+}
+
+/* Al perder una vida, el marcador tiembla */
+.juego-marcador.temblor {
+    animation: juego-temblor 0.4s steps(4);
+}
+
+/* ========== Avisos flotantes junto al campo ========== */
+
+.juego-aviso {
+    position: fixed;
+    z-index: 1001;
+    max-width: 300px;
+    padding: 6px 10px;
+    font-family: var(--juego-fuente);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--juego-blanco);
+    text-shadow: var(--juego-sombra);
+    background: #141414; /* opaco: el texto de detrás no se transparenta */
+    border: 3px solid var(--juego-blanco);
+    pointer-events: none; /* no tapa los clics del formulario */
+    animation: juego-subir 1.2s steps(12) forwards;
+}
+
+/* Moneda o corazón + texto, en una fila */
+.juego-aviso-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Mensaje de error, debajo de la cabecera (solo en los fallos) */
+.juego-aviso-mensaje {
+    margin: 8px 0 2px;
+    padding-top: 8px;
+    font-size: 9px;
+    line-height: 1.7;
+    color: var(--juego-blanco);
+    text-shadow: 2px 2px 0 #000;
+    border-top: 2px dashed var(--juego-rojo);
+}
+
+.juego-aviso.exito {
+    border-color: var(--juego-amarillo);
+}
+
+.juego-aviso.exito span {
+    color: var(--juego-amarillo);
+}
+
+.juego-aviso.exito svg {
+    animation: juego-girar 0.4s steps(4) infinite;
+}
+
+.juego-aviso.fallo {
+    border-color: var(--juego-rojo);
+    /* más tiempo para leer el mensaje: igual que DURACION_AVISO_FALLO en el JS */
+    animation-duration: 3s;
+}
+
+.juego-aviso.fallo .juego-aviso-cabecera span {
+    color: #ff8a95;
+}
+
+/* ========== Ventana «¡BOTARATE!» ========== */
+
+.juego-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.juego-ventana {
+    max-width: min(560px, 90vw);
+    padding: 32px 28px;
+    text-align: center;
+    font-family: var(--juego-fuente);
+    color: var(--juego-blanco);
+    background: var(--juego-azul);
+    border: 6px solid var(--juego-blanco);
+    box-shadow:
+        0 0 0 6px #000,
+        12px 12px 0 6px rgba(0, 0, 0, 0.5);
+    animation: juego-aparecer 0.35s steps(5);
+}
+
+.juego-titulo {
+    margin: 0 0 18px;
+    font-size: clamp(26px, 6vw, 44px);
+    color: var(--juego-rojo);
+    text-shadow: 4px 4px 0 #000;
+    animation: juego-parpadeo 0.8s steps(1) infinite;
+}
+
+.juego-subtitulo {
+    margin: 0 0 22px;
+    font-size: 12px;
+    color: var(--juego-amarillo);
+}
+
+.juego-error {
+    margin: 0 0 26px;
+    padding: 14px;
+    font-size: 11px;
+    line-height: 1.8;
+    background: #000;
+    border: 3px dashed var(--juego-rojo);
+}
+
+.juego-boton {
+    font-family: var(--juego-fuente);
+    font-size: 13px;
+    padding: 12px 18px;
+    color: var(--juego-azul);
+    background: var(--juego-amarillo);
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    cursor: pointer;
+}
+
+.juego-boton:hover,
+.juego-boton:focus-visible {
+    background: var(--juego-verde);
+    outline: 3px solid var(--juego-blanco);
+    outline-offset: 3px;
+}
+
+/* ========== Animaciones (con pasos, como en las consolas antiguas) ========== */
+
+@keyframes juego-subir {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+}
+
+@keyframes juego-girar {
+    50% {
+        transform: scaleX(0.2);
+    }
+}
+
+@keyframes juego-latido {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes juego-temblor {
+    25% {
+        transform: translateX(-6px);
+    }
+    50% {
+        transform: translateX(6px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+@keyframes juego-aparecer {
+    from {
+        transform: scale(0.3);
+    }
+}
+
+@keyframes juego-parpadeo {
+    50% {
+        color: var(--juego-amarillo);
+    }
+}
+
+/* Quien prefiere menos movimiento (ajuste del sistema) no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .juego-marcador,
+    .juego-corazon,
+    .juego-aviso,
+    .juego-aviso svg,
+    .juego-ventana,
+    .juego-titulo {
+        animation: none;
+    }
+}

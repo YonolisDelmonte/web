@@ -26,6 +26,7 @@
         <!-- <link rel="stylesheet" href="../assets/css/hoverCss.css" /> -->
         <link rel="stylesheet" href="../../assets/css/footer.css" />
         <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/marioValidaciones.css" />
 
         <title>UF1303 | Elaboración de hojas de estilos</title>
     </head>
@@ -43,7 +44,7 @@
                 <article class="cuestionario">
                     <h3>Validación de formulario</h3>
 
-                    <form action="../../pages/enviados.html" method="get" class="form" id="form-inscripcion" novalidate>
+                    <form action="../../pages/enviado.html" method="get" class="form" id="form-inscripcion" novalidate>
                         <fieldset>
                             <legend>Formulario de inscripción a un curso</legend>
 
@@ -52,23 +53,19 @@
                                 <ul>
                                     <li>
                                         <label for="nombre">Nombre</label>
-                                        <input type="text" name="nombre" id="nombre" minlength="2" maxlength="50" aria-describedby="error-nombre" autocomplete="given-name" required />
-                                        <span class="error" id="error-nombre" role="alert"></span>
+                                        <input type="text" name="nombre" id="nombre" class="validar-texto" minlength="2" maxlength="50" autocomplete="given-name" required />
                                     </li>
                                     <li>
                                         <label for="apellidos">Apellidos</label>
-                                        <input type="text" name="apellidos" id="apellidos" autocomplete="family-name" minlength="2" maxlength="80" required aria-describedby="error-apellidos" />
-                                        <span class="error" id="error-apellidos" role="alert"></span>
+                                        <input type="text" name="apellidos" id="apellidos" class="validar-texto" autocomplete="family-name" minlength="2" maxlength="80" required />
                                     </li>
                                     <li>
                                         <label for="dni">DNI o NIE</label>
-                                        <input type="text" name="dni" id="dni" maxlength="9" placeholder="12345678Z" required aria-describedby="error-dni" />
-                                        <span class="error" id="error-dni" role="alert"></span>
+                                        <input type="text" name="dni" id="dni" class="validar-dni" maxlength="9" placeholder="12345678Z" required />
                                     </li>
                                     <li>
                                         <label for="fecha-nacimiento">Fecha de nacimiento</label>
-                                        <input type="date" name="fecha-nacimiento" id="fecha-nacimiento" autocomplete="bday" required aria-describedby="error-fecha-nacimiento" />
-                                        <span class="error" id="error-fecha-nacimiento" role="alert"></span>
+                                        <input type="date" name="fecha-nacimiento" id="fecha-nacimiento" class="validar-nacimiento" autocomplete="bday" required />
                                     </li>
                                 </ul>
                             </fieldset>
@@ -78,27 +75,23 @@
                                 <ul>
                                     <li>
                                         <label for="telefono">Teléfono</label>
-                                        <input type="tel" name="telefono" id="telefono" autocomplete="tel" maxlength="9" required aria-describedby="error-telefono" />
-                                        <span class="error" id="error-telefono" role="alert"></span>
+                                        <input type="tel" name="telefono" id="telefono" class="validar-telefono" autocomplete="tel" minlength="9" maxlength="9" required />
                                     </li>
                                     <li>
                                         <label for="email">Correo electrónico</label>
-                                        <input type="email" name="email" id="email" autocomplete="email" required aria-describedby="error-email" />
-                                        <span class="error" id="error-email" role="alert"></span>
+                                        <input type="email" name="email" id="email" class="validar-email" autocomplete="email" required />
                                     </li>
                                     <li>
                                         <label for="email2">Repetir correo electrónico</label>
-                                        <input type="email" name="email2" id="email2" required aria-describedby="error-email2" />
-                                        <span class="error" id="error-email2" role="alert"></span>
+                                        <input type="email" name="email2" id="email2" class="validar-email validar-igual" data-igual="email" required />
                                     </li>
                                     <li>
                                         <label for="cp">Código postal</label>
-                                        <input type="text" name="cp" id="cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required aria-describedby="error-cp" />
-                                        <span class="error" id="error-cp" role="alert"></span>
+                                        <input type="text" name="cp" id="cp" class="validar-cp" autocomplete="postal-code" inputmode="numeric" minlength="5" maxlength="5" required />
                                     </li>
                                     <li>
                                         <label for="provincia">Provincia</label>
-                                        <select name="provincia" id="provincia" required aria-describedby="error-provincia">
+                                        <select name="provincia" id="provincia" class="validar-select" required>
                                             <option value="">-- Seleccione una opción --</option>
                                             <option value="15">A Coruña</option>
                                             <option value="01">Álava</option>
@@ -153,7 +146,6 @@
                                             <option value="49">Zamora</option>
                                             <option value="50">Zaragoza</option>
                                         </select>
-                                        <span class="error" id="error-provincia" role="alert"></span>
                                     </li>
                                 </ul>
                             </fieldset>
@@ -163,13 +155,11 @@
                                 <ul>
                                     <li>
                                         <label for="password"> Contraseña (mínimo 8, con mayúscula, minúscula y número) </label>
-                                        <input type="password" name="password" id="password" autocomplete="new-password" minlength="8" required aria-describedby="error-password" />
-                                        <span class="error" id="error-password" role="alert"></span>
+                                        <input type="password" name="password" id="password" class="validar-password" autocomplete="new-password" minlength="8" required />
                                     </li>
                                     <li>
                                         <label for="password2">Repetir contraseña</label>
-                                        <input type="password" name="password2" id="password2" autocomplete="new-password" required aria-describedby="error-password2" />
-                                        <span class="error" id="error-password2" role="alert"></span>
+                                        <input type="password" name="password2" id="password2" class="validar-igual" data-igual="password" autocomplete="new-password" required />
                                     </li>
                                 </ul>
                             </fieldset>
@@ -179,13 +169,12 @@
                                 <ul>
                                     <li>
                                         <label for="fecha-inicio">Fecha de inicio (dd/mm/aaaa)</label>
-                                        <input type="text" name="fecha-inicio" id="fecha-inicio" maxlength="10" aria-describedby="error-fecha-inicio" placeholder="dd/mm/aaaa" inputmode="numeric" required />
-                                        <span class="error" id="error-fecha-inicio" role="alert"></span>
+                                        <input type="text" name="fecha-inicio" id="fecha-inicio" class="validar-fecha-futura" maxlength="10" placeholder="dd/mm/aaaa" inputmode="numeric" required />
                                     </li>
                                 </ul>
                             </fieldset>
 
-                            <fieldset>
+                            <fieldset id="nivel" class="validar-radio">
                                 <legend>Nivel de conocimientos</legend>
 
                                 <ul>
@@ -203,9 +192,8 @@
                                         <label for="nivel-2">Avanzado</label>
                                     </li>
                                 </ul>
-                                <span class="error" id="error-nivel" role="alert"></span>
                             </fieldset>
-                            <fieldset>
+                            <fieldset id="temas" class="validar-casillas">
                                 <legend>¿Qué temas te interesan?</legend>
                                 <ul>
                                     <li>
@@ -229,24 +217,22 @@
                                         <label for="interes-5">Marketing Digital</label>
                                     </li>
                                 </ul>
-                                <span class="error" id="error-temas" role="alert"></span>
                             </fieldset>
                             <fieldset>
                                 <legend>¿En qué modalidad quieres realizar el curso?</legend>
                                 <p class="info">La teleformación requiere nivel intermedio o avanzado.</p>
                                 <label for="modalidad">Modalidad</label>
-                                <select name="modalidad" id="modalidad" required aria-describedby="error-modalidad">
+                                <select name="modalidad" id="modalidad" class="validar-select validar-modalidad" required>
                                     <option value="">-- Seleccione una opción --</option>
                                     <option value="1" selected>Presencial</option>
                                     <option value="2">Semipresencial</option>
                                     <option value="3">Teleformación</option>
                                 </select>
-                                <span class="error" id="error-modalidad" role="alert"></span>
                             </fieldset>
                             <fieldset>
                                 <legend>¿Cómo has conocido el curso?</legend>
                                 <label for="referencias">Me enteré por</label>
-                                <select name="referencias" id="referencias" required aria-describedby="error-referencias">
+                                <select name="referencias" id="referencias" class="validar-select" required>
                                     <option value="">-- Seleccione una opción --</option>
                                     <option value="1">Redes Sociales</option>
                                     <option value="2">Internet</option>
@@ -254,12 +240,10 @@
                                     <option value="4">Publicidad</option>
                                     <option value="5">Otros</option>
                                 </select>
-                                <span class="error" id="error-referencias" role="alert"></span>
                                 <!-- Con JavaScript: mostrar y hacer obligatorio solo si se elige "Otros" -->
                                 <div id="grupo-referencias-otros" hidden>
                                     <label for="referencias-otros">¿Dónde lo has conocido?</label>
-                                    <input type="text" name="referencias-otros" id="referencias-otros" maxlength="100" aria-describedby="error-referencias-otros" />
-                                    <span class="error" id="error-referencias-otros" role="alert"></span>
+                                    <input type="text" name="referencias-otros" id="referencias-otros" class="validar-otros" maxlength="100" />
                                 </div>
                             </fieldset>
 
@@ -268,9 +252,8 @@
                                 <ul>
                                     <li class="textarea">
                                         <label for="comentarios">Comentarios (opcional)</label>
-                                        <textarea name="comentarios" id="comentarios" rows="4" maxlength="300" aria-describedby="contador-comentarios error-comentarios"></textarea>
+                                        <textarea name="comentarios" id="comentarios" class="validar-maximo" rows="4" maxlength="300" aria-describedby="contador-comentarios"></textarea>
                                         <p id="contador-comentarios">0 / 300</p>
-                                        <span class="error" id="error-comentarios" role="alert"></span>
                                     </li>
                                 </ul>
                             </fieldset>
@@ -279,13 +262,13 @@
                                 <legend>Condiciones</legend>
                                 <ul>
                                     <li>
-                                        <input type="checkbox" name="acepto" id="acepto" required aria-describedby="error-acepto" />
+                                        <input type="checkbox" name="acepto" id="acepto" class="validar-marcado" required />
                                         <label for="acepto">Acepto las condiciones del curso</label>
-                                        <span class="error" id="error-acepto" role="alert"></span>
                                     </li>
                                 </ul>
                             </fieldset>
                         </fieldset>
+                        <output id="errores" class="error" tabindex="-1"></output>
                         <ul class="enviar">
                             <li>
                                 <input type="submit" value="Enviar" />
