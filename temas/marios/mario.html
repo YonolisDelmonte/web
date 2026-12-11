@@ -16,22 +16,20 @@
         <link href="https://fonts.googleapis.com/css2?family=Nova+Flat&display=swap" rel="stylesheet" />
 
         <!-- Mis estilos -->
-        <link rel="stylesheet" href="../assets/css/visibilidad.css" />
-        <link rel="stylesheet" href="../assets/css/variables.css" />
-        <link rel="stylesheet" href="../assets/css/menu.css" />
-        <link rel="stylesheet" href="../assets/css/tranforms.css" />
-        <link rel="stylesheet" href="../assets/css/img.css" />
-        <link rel="stylesheet" href="../assets/css/formularios.css" />
-        <link rel="stylesheet" href="../assets/css/fonts.css" />
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/variables.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/tranforms.css" />
+        <link rel="stylesheet" href="../../assets/css/img.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/fonts.css" />
         <!-- <link rel="stylesheet" href="../assets/css/hoverCss.css" /> -->
-        <link rel="stylesheet" href="../assets/css/footer.css" />
-
-        <link rel="stylesheet" href="../assets/css/estilos.css" />
-        <link rel="stylesheet" href="../assets/css/mario-game.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/mario.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
 
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-
-        <script type="module" src="../assets/js/mario/main.js" sefer></script>
+        <script src="../../assets/js/mario.js" defer></script>
 
         <title>UF1303 | Elaboración de hojas de estilos</title>
     </head>
@@ -46,38 +44,12 @@
                 </header>
                 <article class="game">
                     <h3>Escenario de Mario</h3>
-
                     <div id="escenario" class="escenario">
-                        <!-- PANEL SUPERIOR: mensajes y marcador -->
-                        <div class="hud">
-                            <!-- INFORMACIÓN -->
-                            <output id="info" class="info" aria-live="polite"> ¡Pulsa Crear nuevo Mario para comenzar! </output>
-
-                            <!-- MARCADOR DE MONEDAS -->
-                            <div class="marcadores">
-                                <p class="marcador">Monedas: <span id="contadorMonedas">0</span></p>
-                                <p class="marcador">Tiempo: <span id="contadorTiempo">30</span>s</p>
-                                <p class="marcador">Reto: <span id="contadorReto">0/15</span></p>
-                                <p class="marcador">Vidas: <span id="contadorVidas">❤️❤️❤️</span></p>
-                            </div>
-                        </div>
-
-                        <!-- JavaScript insertará aquí los objetos Mario y las monedas -->
+                        <figure class="mario" id="mario">
+                            <img src="../assets/img/super-mario-bross.webp" alt="Mario Bros" draggable="false" />
+                            <figcaption>Mario</figcaption>
+                        </figure>
                     </div>
-                </article>
-
-                <!-- CREACIÓN DE PERSONAJES -->
-                <article class="controles creacion">
-                    <h3>Crear personajes</h3>
-
-                    <ul class="lista-botones">
-                        <li>
-                            <button class="btn" id="btnCrearMario">Crear nuevo Mario</button>
-                        </li>
-                        <li>
-                            <button class="btn" id="btnCambiarMario">Cambiar personaje</button>
-                        </li>
-                    </ul>
                 </article>
 
                 <article class="controles movimiento">
@@ -99,22 +71,47 @@
                         <li><button class="btn btn-reset" id="btnReset">Reiniciar</button></li>
                     </ul>
                 </article>
+
+                <article id="galeria-mario">
+                    <h3>Galería de Mario</h3>
+                    <output id="info" class="info">¡Listo! Mario está esperando órdenes.</output>
+                    <ul class="galeria">
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before">
+                                <figcaption></figcaption>
+                            </figure>
+                        </li>
+                    </ul>
+                </article>
             </section>
         </main>
         <!-- <footer id="footer"></footer> -->
         <footer id="footer" class="news-footer"></footer>
-        <script type="module">
-            async function includeHTML(selector, url) {
-                const response = await fetch(url);
-
-                if (!response.ok) {
-                    throw new Error(`Error cargando ${url}: ${response.status}`);
-                }
-
-                document.querySelector(selector).innerHTML = await response.text();
-            }
-
-            await Promise.all([includeHTML("#header", "../layouts/header.html"), includeHTML("#menu", "../layouts/menu.html"), includeHTML("#footer", "../layouts/footer.html")]);
-        </script>
+        <script type="module" src="../../assets/js/includes.html.js"></script>
     </body>
 </html>

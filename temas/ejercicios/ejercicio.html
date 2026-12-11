@@ -31,8 +31,10 @@
         <link rel="stylesheet" href="../../assets/css/mario-game.css" />
 
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+        <script type="module" src="../../assets/js/ejercicios/mates.js"></script>
 
-        <script type="module" src="../../assets/js/ejercicios/mates-01.js"></script>
+        <!-- Ajusta la ruta a tu proyecto -->
+        <script type="module" src="../../assets/js/ejercicios/strings.js"></script>
 
         <title>UF1303 | Elaboración de hojas de estilos</title>
     </head>
@@ -129,24 +131,57 @@
                             </fieldset>
                         </form>
                     </section>
+
+                    <section class="problema">
+                        <h4>4. Perímetro de una circunferencia</h4>
+                        <p class="formula">l = 2 π r</p>
+                        <p class="usa">
+                            Usa
+                            <code>multiplicar</code>
+                            y la constante
+                            <code>PI</code>
+                        </p>
+                        <form id="formCircunferencia" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="radioCircunferencia">Radio</label>
+                                    <input type="number" id="radioCircunferencia" name="radioCircunferencia" min="1" step="any" required="" inputmode="decimal" placeholder="Radio de la circunferencia" />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Calcular área</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-04" role="status"></output>
+                        </form>
+                    </section>
+
+                    <section class="problema">
+                        <h4>1.- Generador de nombre de usuario</h4>
+                        <p class="usa">Usa <code>trim</code>, <code>charAt</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>replaceAll</code> y <code>length</code>.</p>
+                        <form id="formUsuario" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="usuarioNombre">Nombre</label>
+                                    <input type="text" id="usuarioNombre" name="usuarioNombre" placeholder="Tu nombre" required />
+                                </li>
+                                <li>
+                                    <label for="usuarioApellido">Primer apellido</label>
+                                    <input type="text" id="usuarioApellido" name="usuarioApellido" placeholder="Tu primer apellido" required />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Generar usuario</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="strings-01" role="status"></output>
+                        </form>
+                    </section>
                 </article>
             </section>
         </main>
 
         <footer id="footer" class="news-footer"></footer>
-
-        <script type="module">
-            async function includeHTML(selector, url) {
-                const response = await fetch(url);
-
-                if (!response.ok) {
-                    throw new Error(`Error cargando ${url}: ${response.status}`);
-                }
-
-                document.querySelector(selector).innerHTML = await response.text();
-            }
-
-            await Promise.all([includeHTML("#header", "../../layouts/header.html"), includeHTML("#menu", "../../layouts/menu.html"), includeHTML("#footer", "../../layouts/footer.html")]);
-        </script>
+        <script type="module" src="../../assets/js/includes.html.js"></script>
     </body>
 </html>

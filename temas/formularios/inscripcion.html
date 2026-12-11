@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1303, Elaboración de hojas de estilos" />
+
+        <!-- Tipografias de terceros -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Nova+Flat&display=swap" rel="stylesheet" />
+
+        <!-- Mis estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/variables.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/tranforms.css" />
+        <link rel="stylesheet" href="../../assets/css/img.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/fonts.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/hoverCss.css" /> -->
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+
+        <title>UF1303 | Elaboración de hojas de estilos</title>
+    </head>
+
+    <body>
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Formulario de inscripción</h2>
+                </header>
+
+                <article class="cuestionario">
+                    <h3>Validación de formulario</h3>
+
+                    <form action="../../pages/enviados.html" method="get" class="form" id="form-inscripcion" novalidate>
+                        <fieldset>
+                            <legend>Formulario de inscripción a un curso</legend>
+
+                            <fieldset>
+                                <legend>Datos Personales</legend>
+                                <ul>
+                                    <li>
+                                        <label for="nombre">Nombre</label>
+                                        <input type="text" name="nombre" id="nombre" minlength="2" maxlength="50" aria-describedby="error-nombre" autocomplete="given-name" required />
+                                        <span class="error" id="error-nombre" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="apellidos">Apellidos</label>
+                                        <input type="text" name="apellidos" id="apellidos" autocomplete="family-name" minlength="2" maxlength="80" required aria-describedby="error-apellidos" />
+                                        <span class="error" id="error-apellidos" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="dni">DNI o NIE</label>
+                                        <input type="text" name="dni" id="dni" maxlength="9" placeholder="12345678Z" required aria-describedby="error-dni" />
+                                        <span class="error" id="error-dni" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="fecha-nacimiento">Fecha de nacimiento</label>
+                                        <input type="date" name="fecha-nacimiento" id="fecha-nacimiento" autocomplete="bday" required aria-describedby="error-fecha-nacimiento" />
+                                        <span class="error" id="error-fecha-nacimiento" role="alert"></span>
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Datos de contacto</legend>
+                                <ul>
+                                    <li>
+                                        <label for="telefono">Teléfono</label>
+                                        <input type="tel" name="telefono" id="telefono" autocomplete="tel" maxlength="9" required aria-describedby="error-telefono" />
+                                        <span class="error" id="error-telefono" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="email">Correo electrónico</label>
+                                        <input type="email" name="email" id="email" autocomplete="email" required aria-describedby="error-email" />
+                                        <span class="error" id="error-email" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="email2">Repetir correo electrónico</label>
+                                        <input type="email" name="email2" id="email2" required aria-describedby="error-email2" />
+                                        <span class="error" id="error-email2" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="cp">Código postal</label>
+                                        <input type="text" name="cp" id="cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required aria-describedby="error-cp" />
+                                        <span class="error" id="error-cp" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="provincia">Provincia</label>
+                                        <select name="provincia" id="provincia" required aria-describedby="error-provincia">
+                                            <option value="">-- Seleccione una opción --</option>
+                                            <option value="15">A Coruña</option>
+                                            <option value="01">Álava</option>
+                                            <option value="02">Albacete</option>
+                                            <option value="03">Alicante</option>
+                                            <option value="04">Almería</option>
+                                            <option value="33">Asturias</option>
+                                            <option value="05">Ávila</option>
+                                            <option value="06">Badajoz</option>
+                                            <option value="08">Barcelona</option>
+                                            <option value="48">Bizkaia</option>
+                                            <option value="09">Burgos</option>
+                                            <option value="39">Cantabria</option>
+                                            <option value="12">Castellón</option>
+                                            <option value="51">Ceuta</option>
+                                            <option value="13">Ciudad Real</option>
+                                            <option value="16">Cuenca</option>
+                                            <option value="10">Cáceres</option>
+                                            <option value="11">Cádiz</option>
+                                            <option value="14">Córdoba</option>
+                                            <option value="20">Gipuzkoa</option>
+                                            <option value="17">Girona</option>
+                                            <option value="18">Granada</option>
+                                            <option value="19">Guadalajara</option>
+                                            <option value="21">Huelva</option>
+                                            <option value="22">Huesca</option>
+                                            <option value="07">Illes Balears</option>
+                                            <option value="23">Jaén</option>
+                                            <option value="26">La Rioja</option>
+                                            <option value="35">Las Palmas</option>
+                                            <option value="24">León</option>
+                                            <option value="25">Lleida</option>
+                                            <option value="27">Lugo</option>
+                                            <option value="28">Madrid</option>
+                                            <option value="52">Melilla</option>
+                                            <option value="30">Murcia</option>
+                                            <option value="29">Málaga</option>
+                                            <option value="31">Navarra</option>
+                                            <option value="32">Ourense</option>
+                                            <option value="34">Palencia</option>
+                                            <option value="36">Pontevedra</option>
+                                            <option value="37">Salamanca</option>
+                                            <option value="38">Santa Cruz de Tenerife</option>
+                                            <option value="40">Segovia</option>
+                                            <option value="41">Sevilla</option>
+                                            <option value="42">Soria</option>
+                                            <option value="43">Tarragona</option>
+                                            <option value="44">Teruel</option>
+                                            <option value="45">Toledo</option>
+                                            <option value="46">Valencia</option>
+                                            <option value="47">Valladolid</option>
+                                            <option value="49">Zamora</option>
+                                            <option value="50">Zaragoza</option>
+                                        </select>
+                                        <span class="error" id="error-provincia" role="alert"></span>
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Datos de acceso</legend>
+                                <ul>
+                                    <li>
+                                        <label for="password"> Contraseña (mínimo 8, con mayúscula, minúscula y número) </label>
+                                        <input type="password" name="password" id="password" autocomplete="new-password" minlength="8" required aria-describedby="error-password" />
+                                        <span class="error" id="error-password" role="alert"></span>
+                                    </li>
+                                    <li>
+                                        <label for="password2">Repetir contraseña</label>
+                                        <input type="password" name="password2" id="password2" autocomplete="new-password" required aria-describedby="error-password2" />
+                                        <span class="error" id="error-password2" role="alert"></span>
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>¿Cuándo quieres empezar?</legend>
+                                <ul>
+                                    <li>
+                                        <label for="fecha-inicio">Fecha de inicio (dd/mm/aaaa)</label>
+                                        <input type="text" name="fecha-inicio" id="fecha-inicio" maxlength="10" aria-describedby="error-fecha-inicio" placeholder="dd/mm/aaaa" inputmode="numeric" required />
+                                        <span class="error" id="error-fecha-inicio" role="alert"></span>
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Nivel de conocimientos</legend>
+
+                                <ul>
+                                    <li>
+                                        <input type="radio" name="nivel" id="nivel-0" value="0" required />
+
+                                        <label for="nivel-0">Principiante</label>
+                                    </li>
+                                    <li>
+                                        <input type="radio" name="nivel" id="nivel-1" value="1" />
+                                        <label for="nivel-1">Intermedio</label>
+                                    </li>
+                                    <li>
+                                        <input type="radio" name="nivel" id="nivel-2" value="2" />
+                                        <label for="nivel-2">Avanzado</label>
+                                    </li>
+                                </ul>
+                                <span class="error" id="error-nivel" role="alert"></span>
+                            </fieldset>
+                            <fieldset>
+                                <legend>¿Qué temas te interesan?</legend>
+                                <ul>
+                                    <li>
+                                        <input type="checkbox" name="temas[]" id="interes-1" value="Informática" />
+                                        <label for="interes-1">Informática</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" name="temas[]" id="interes-2" value="Programación" />
+                                        <label for="interes-2">Programación</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" name="temas[]" id="interes-3" value="Diseño Gráfico" />
+                                        <label for="interes-3">Diseño Gráfico</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" name="temas[]" id="interes-4" value="Inteligencia Artificial" />
+                                        <label for="interes-4">Inteligencia Artificial</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" name="temas[]" id="interes-5" value="Marketing Digital" />
+                                        <label for="interes-5">Marketing Digital</label>
+                                    </li>
+                                </ul>
+                                <span class="error" id="error-temas" role="alert"></span>
+                            </fieldset>
+                            <fieldset>
+                                <legend>¿En qué modalidad quieres realizar el curso?</legend>
+                                <p class="info">La teleformación requiere nivel intermedio o avanzado.</p>
+                                <label for="modalidad">Modalidad</label>
+                                <select name="modalidad" id="modalidad" required aria-describedby="error-modalidad">
+                                    <option value="">-- Seleccione una opción --</option>
+                                    <option value="1" selected>Presencial</option>
+                                    <option value="2">Semipresencial</option>
+                                    <option value="3">Teleformación</option>
+                                </select>
+                                <span class="error" id="error-modalidad" role="alert"></span>
+                            </fieldset>
+                            <fieldset>
+                                <legend>¿Cómo has conocido el curso?</legend>
+                                <label for="referencias">Me enteré por</label>
+                                <select name="referencias" id="referencias" required aria-describedby="error-referencias">
+                                    <option value="">-- Seleccione una opción --</option>
+                                    <option value="1">Redes Sociales</option>
+                                    <option value="2">Internet</option>
+                                    <option value="3">Amigos o Familiares</option>
+                                    <option value="4">Publicidad</option>
+                                    <option value="5">Otros</option>
+                                </select>
+                                <span class="error" id="error-referencias" role="alert"></span>
+                                <!-- Con JavaScript: mostrar y hacer obligatorio solo si se elige "Otros" -->
+                                <div id="grupo-referencias-otros" hidden>
+                                    <label for="referencias-otros">¿Dónde lo has conocido?</label>
+                                    <input type="text" name="referencias-otros" id="referencias-otros" maxlength="100" aria-describedby="error-referencias-otros" />
+                                    <span class="error" id="error-referencias-otros" role="alert"></span>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Comentarios</legend>
+                                <ul>
+                                    <li class="textarea">
+                                        <label for="comentarios">Comentarios (opcional)</label>
+                                        <textarea name="comentarios" id="comentarios" rows="4" maxlength="300" aria-describedby="contador-comentarios error-comentarios"></textarea>
+                                        <p id="contador-comentarios">0 / 300</p>
+                                        <span class="error" id="error-comentarios" role="alert"></span>
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Condiciones</legend>
+                                <ul>
+                                    <li>
+                                        <input type="checkbox" name="acepto" id="acepto" required aria-describedby="error-acepto" />
+                                        <label for="acepto">Acepto las condiciones del curso</label>
+                                        <span class="error" id="error-acepto" role="alert"></span>
+                                    </li>
+                                </ul>
+                            </fieldset>
+                        </fieldset>
+                        <ul class="enviar">
+                            <li>
+                                <input type="submit" value="Enviar" />
+                            </li>
+                            <li>
+                                <input type="reset" value="Borrar" />
+                            </li>
+                        </ul>
+                    </form>
+                </article>
+            </section>
+        </main>
+        <footer id="footer" class="news-footer"></footer>
+        <script type="module" src="../../assets/js/includes.html.js"></script>
+        <script type="module" src="../../assets/js/formularios/inscripcion.js"></script>
+        <!-- <script type="module" src="../../assets/js/formularios/prueba.js"></script> -->
+    </body>
+</html>
