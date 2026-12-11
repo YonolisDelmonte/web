@@ -147,7 +147,7 @@ let audio = null;
  * @example
  * dibujarPixeles(PIXELES_CORAZON, COLORES.corazon, 4); // un corazón de 28 × 24 px
  */
-function dibujarPixeles(filas, paleta, tamano) {
+export function dibujarPixeles(filas, paleta, tamano) {
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
     let fila;
@@ -189,7 +189,7 @@ function dibujarPixeles(filas, paleta, tamano) {
  * @param {number[][]} notas - Lista de [frecuencia en Hz, duración en segundos].
  * @returns {void}
  */
-function sonar(notas) {
+export function sonar(notas) {
     let inicio;
     let i;
     let oscilador;
@@ -580,6 +580,16 @@ function iniciarJuego() {
     formulario.addEventListener("reset", () => {
         reiniciarJuego();
     });
+}
+
+/**
+ * Suma puntos desde otro módulo (marioExtras.js) y repinta el marcador.
+ * @param {number} cantidad - Puntos que se suman.
+ * @returns {void}
+ */
+export function sumarPuntos(cantidad) {
+    puntos = puntos + cantidad;
+    pintarPuntos();
 }
 
 iniciarJuego();

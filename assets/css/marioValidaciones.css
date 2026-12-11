@@ -264,3 +264,242 @@
         animation: none;
     }
 }
+
+/* ═════════ Ampliación: marioExtras.js ═════════ */
+
+.juego-reloj {
+    text-shadow: var(--juego-sombra);
+}
+
+/* Bloque «?» que se golpea */
+.juego-bloque {
+    position: absolute;
+    z-index: 999;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    font: 14px var(--juego-fuente);
+    color: var(--juego-blanco);
+    background: #e0a020;
+    border: 3px solid #000;
+    box-shadow: inset -3px -3px 0 #a86a00;
+    pointer-events: none;
+    animation: juego-golpe 0.25s steps(3);
+}
+
+.juego-bloque.usado {
+    background: #8a5a2b;
+    box-shadow: inset -3px -3px 0 #5a3a1a;
+}
+
+/* Enemigo junto al campo con error */
+.juego-enemigo {
+    position: absolute;
+    z-index: 999;
+    line-height: 0;
+    pointer-events: none;
+    animation: juego-andar 0.6s steps(2) infinite;
+}
+
+.juego-enemigo.pisado {
+    animation: none;
+    transform: scaleY(0.3) translateY(12px);
+    opacity: 0.6;
+}
+
+/* Power-up de campo opcional */
+.juego-powerup {
+    position: absolute;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font: 10px var(--juego-fuente);
+    color: var(--juego-amarillo);
+    text-shadow: var(--juego-sombra);
+    background: #141414;
+    border: 3px solid var(--juego-amarillo);
+    pointer-events: none;
+    animation: juego-subir 1.5s steps(12) forwards;
+}
+
+/* Bandera de checkpoint en la leyenda */
+.juego-checkpoint svg {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Mapa de niveles */
+.juego-mapa {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    font: 9px var(--juego-fuente);
+    color: var(--juego-blanco);
+    background: var(--juego-azul);
+    border: 3px solid var(--juego-blanco);
+    box-shadow: 0 0 0 3px #000;
+}
+
+.juego-mapa-pista {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 180px;
+    height: 4px;
+    background: #555;
+}
+
+.juego-mapa-punto {
+    width: 8px;
+    height: 8px;
+    margin-top: -2px;
+    background: #888;
+    border: 1px solid #000;
+}
+
+.juego-mapa-punto.hecho {
+    background: var(--juego-verde);
+}
+
+.juego-mapa-heroe {
+    position: absolute;
+    top: -16px;
+    left: 0;
+    line-height: 0;
+    transform: translateX(-50%);
+    transition: left 0.6s steps(6);
+}
+
+/* Final: castillo y fuegos artificiales */
+.juego-final {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: var(--juego-fuente);
+    text-align: center;
+}
+
+.juego-final svg {
+    max-width: 60vw;
+    height: auto;
+    animation: juego-aparecer 0.5s steps(5);
+}
+
+.juego-chispa {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--juego-amarillo);
+    box-shadow:
+        14px 0 var(--juego-rojo),
+        -14px 0 var(--juego-verde),
+        0 14px var(--juego-blanco),
+        0 -14px var(--juego-rojo),
+        10px 10px var(--juego-verde),
+        -10px -10px var(--juego-amarillo);
+    animation: juego-explotar 1s steps(5) infinite;
+}
+
+/* Modo estrella (código secreto) */
+.juego-estrella .juego-marcador,
+.juego-estrella .juego-mapa {
+    animation: juego-arcoiris 0.8s steps(4) infinite;
+}
+
+/* Solo para lectores de pantalla */
+.juego-anuncio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@keyframes juego-golpe {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes juego-andar {
+    50% {
+        transform: translateX(4px) scaleX(-1);
+    }
+}
+
+@keyframes juego-explotar {
+    from {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes juego-arcoiris {
+    25% {
+        border-color: var(--juego-rojo);
+    }
+    50% {
+        border-color: var(--juego-amarillo);
+    }
+    75% {
+        border-color: var(--juego-verde);
+    }
+}
+
+/* Móvil: marcador arriba a lo ancho y mapa compacto */
+@media (max-width: 600px) {
+    .juego-marcador {
+        left: 8px;
+        right: 8px;
+        top: 8px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 9px;
+    }
+
+    .juego-mapa {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        justify-content: center;
+    }
+
+    .juego-mapa-pista {
+        flex: 1;
+        width: auto;
+    }
+
+    .juego-enemigo {
+        display: none; /* no hay hueco a la derecha del campo */
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .juego-bloque,
+    .juego-enemigo,
+    .juego-powerup,
+    .juego-final svg,
+    .juego-chispa,
+    .juego-estrella .juego-marcador,
+    .juego-estrella .juego-mapa {
+        animation: none;
+    }
+
+    .juego-mapa-heroe {
+        transition: none;
+    }
+}
