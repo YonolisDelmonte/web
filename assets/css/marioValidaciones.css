@@ -503,3 +503,12 @@
         transition: none;
     }
 }
+
+/* Contador de monedas del marcador */
+.juego-monedas {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--juego-amarillo);
+    text-shadow: var(--juego-sombra);
+}

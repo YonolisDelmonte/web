@@ -4,13 +4,17 @@
  * Ver README.md en esta misma carpeta.
  *
  * - Cada campo que pasa a correcto (verde) da una moneda y 100 puntos.
- * - Cada campo que pasa a incorrecto (rojo) quita un corazón, y el aviso
- *   flotante muestra su mensaje de error.
+ * - Cada vez que se SALE de un campo y queda incorrecto (rojo) se pierde un
+ *   corazón, aunque ya estuviera en rojo; el aviso flotante muestra el error.
+ * - Intro en un campo lleva al siguiente, igual que Tab.
  * - Con 3 corazones perdidos aparece la ventana «¡BOTARATE!» con el error.
  *
- * No toca la validación ni la necesita: solo OBSERVA el atributo aria-invalid
- * que ponen los validadores (marcarCampo, en inscripcion.js), con un
- * MutationObserver. Para quitar el juego basta con borrar su <script> del HTML.
+ * No toca la validación: solo mira el atributo aria-invalid que ponen los
+ * validadores (marcarCampo, en inscripcion.js).
+ * - Las monedas se dan con un MutationObserver (cuando un campo pasa a verde).
+ * - Las vidas se quitan en los eventos focusout y submit, DESPUÉS de que
+ *   inscripcion.js haya validado (ver iniciarJuego).
+ * Para quitar el juego basta con borrar su <script> del HTML.
  * Sus estilos están en assets/css/marioValidaciones.css.
  *
  * Los gráficos (corazón y moneda) se dibujan con una matriz de píxeles
@@ -35,12 +39,6 @@
  * @type {number}
  */
 const VIDAS_INICIALES = 3;
-
-/**
- * Puntos por cada campo que pasa a correcto.
- * @type {number}
- */
-const PUNTOS_POR_ACIERTO = 100;
 
 /**
  * Milisegundos que se ve el aviso flotante de acierto.
@@ -117,6 +115,12 @@ let vidas = VIDAS_INICIALES;
 let puntos = 0;
 
 /**
+ * Monedas: una por cada campo que pasa a correcto. Van en su propio contador.
+ * @type {number}
+ */
+let monedas = 0;
+
+/**
  * true mientras se ve la ventana «¡BOTARATE!»: no se suman ni se restan vidas.
  * @type {boolean}
  */
@@ -131,6 +135,33 @@ let sonidoActivo = true;
  * @type {AudioContext | null}
  */
 let audio = null;
+
+/**
+ * Campos de los que el usuario ha salido alguna vez (focusout).
+ * @type {Set<Element>}
+ */
+const tocados = new Set();
+
+/**
+ * Último campo que se ha dejado y si se dejó SIN ir a otro elemento
+ * (clic en una zona vacía de la página o cambio de ventana o pestaña).
+ * @type {{campo: Element | null, sinDestino: boolean}}
+ */
+const ultimaSalida = { campo: null, sinDestino: false };
+
+/**
+ * Tipos de <input> en los que Intro NO salta al siguiente campo:
+ * en los botones, Intro tiene que seguir pulsándolos.
+ * @type {string[]}
+ */
+const TIPOS_SIN_SALTO = ["submit", "reset", "button", "image", "file"];
+
+/**
+ * Campos que estaban en rojo justo antes de pulsar Enviar.
+ * Así, al enviar, solo quita vida un campo que PASA a rojo en ese momento.
+ * @type {Set<Element>}
+ */
+let rojosAntesDeEnviar = new Set();
 
 // ─────────────────────────────────────────────────────────────
 //      --- Dibujar píxeles ---
@@ -249,6 +280,7 @@ function crearMarcador() {
     const marcador = document.createElement("div");
     const corazones = document.createElement("div");
     const textoPuntos = document.createElement("div");
+    const contadorMonedas = document.createElement("div");
     const boton = document.createElement("button");
     let i;
     let corazon;
@@ -256,6 +288,8 @@ function crearMarcador() {
     marcador.className = "juego-marcador";
     corazones.className = "juego-corazones";
     textoPuntos.className = "juego-puntos";
+    contadorMonedas.className = "juego-monedas";
+    contadorMonedas.append(dibujarPixeles(PIXELES_MONEDA, COLORES.moneda, 2), document.createElement("span"));
     boton.className = "juego-sonido";
     boton.type = "button";
     boton.textContent = "SONIDO: SÍ";
@@ -272,7 +306,7 @@ function crearMarcador() {
         cambiarSonido();
     });
 
-    marcador.append(corazones, textoPuntos, boton);
+    marcador.append(corazones, contadorMonedas, textoPuntos, boton);
     document.body.appendChild(marcador);
 }
 
@@ -299,6 +333,17 @@ function pintarPuntos() {
     const textoPuntos = document.querySelector(".juego-puntos");
 
     textoPuntos.textContent = "PUNTOS " + String(puntos).padStart(6, "0");
+}
+
+/**
+ * Pinta el contador de monedas con dos cifras: ×07.
+ *
+ * @returns {void}
+ */
+function pintarMonedas() {
+    const texto = document.querySelector(".juego-monedas span");
+
+    texto.textContent = "×" + String(monedas).padStart(2, "0");
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -332,6 +377,21 @@ function leerMensajeError(campo) {
 }
 
 /**
+ * Devuelve el texto de la etiqueta de un campo (o la leyenda de un grupo),
+ * para que el aviso diga QUÉ campo ha costado la vida.
+ *
+ * @param {HTMLElement} campo - Campo o grupo (fieldset).
+ * @returns {string} El texto de la etiqueta, o el id si no tiene.
+ * @example
+ * nombreCampo(apellidos); // "Apellidos"
+ */
+function nombreCampo(campo) {
+    const etiqueta = campo.matches("fieldset") ? campo.querySelector("legend") : document.querySelector('label[for="' + campo.id + '"]');
+
+    return etiqueta !== null ? etiqueta.textContent.trim() : campo.id;
+}
+
+/**
  * Muestra un aviso flotante junto a un campo, que sube y se desvanece.
  * - Éxito: moneda que gira y una palabra de ánimo con «+100».
  * - Fallo: corazón, «¡AY! −1» y, debajo, el mensaje de error del campo.
@@ -359,7 +419,7 @@ function mostrarAviso(campo, esExito) {
 
     if (esExito) {
         cabecera.appendChild(dibujarPixeles(PIXELES_MONEDA, COLORES.moneda, 3));
-        texto.innerHTML = palabra + "<br>+" + PUNTOS_POR_ACIERTO;
+        texto.innerHTML = palabra + "<br>+1 MONEDA";
     } else {
         cabecera.appendChild(dibujarPixeles(PIXELES_CORAZON, COLORES.corazon, 3));
         texto.textContent = "¡AY! −1";
@@ -371,7 +431,7 @@ function mostrarAviso(campo, esExito) {
     if (mensaje !== "") {
         detalle = document.createElement("p");
         detalle.className = "juego-aviso-mensaje";
-        detalle.textContent = mensaje;
+        detalle.textContent = nombreCampo(campo) + ": " + mensaje;
         aviso.appendChild(detalle);
     }
 
@@ -394,14 +454,14 @@ function mostrarAviso(campo, esExito) {
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Un campo ha pasado a correcto: moneda, sonido y puntos.
+ * Un campo ha pasado a correcto: moneda al contador, aviso y sonido.
  *
  * @param {HTMLElement} campo - Campo correcto.
  * @returns {void}
  */
-function ganarPuntos(campo) {
-    puntos = puntos + PUNTOS_POR_ACIERTO;
-    pintarPuntos();
+function ganarMoneda(campo) {
+    monedas = monedas + 1;
+    pintarMonedas();
     mostrarAviso(campo, true);
     sonar(SONIDOS.exito);
 }
@@ -514,9 +574,11 @@ function reiniciarJuego() {
 
     vidas = VIDAS_INICIALES;
     puntos = 0;
+    monedas = 0;
     partidaTerminada = false;
     pintarVidas();
     pintarPuntos();
+    pintarMonedas();
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -524,11 +586,75 @@ function reiniciarJuego() {
 // ─────────────────────────────────────────────────────────────
 
 /**
+ * Indica si el campo tiene algo escrito o marcado.
+ *
+ * @param {HTMLElement} campo - Campo o grupo (fieldset).
+ * @returns {boolean} true si tiene valor.
+ */
+function tieneValor(campo) {
+    if (campo.matches("fieldset")) {
+        return campo.querySelector(":checked") !== null;
+    }
+
+    if (campo.type === "checkbox" || campo.type === "radio") {
+        return campo.checked;
+    }
+
+    return campo.value.trim() !== "";
+}
+
+/**
+ * Indica si el usuario ha entrado alguna vez en el campo (o en su grupo).
+ *
+ * @param {HTMLElement} campo - Campo o grupo (fieldset).
+ * @returns {boolean} true si ha estado en él.
+ */
+function fueTocado(campo) {
+    let tocado = false;
+
+    tocados.forEach((elemento) => {
+        if (campo === elemento || campo.contains(elemento)) {
+            tocado = true;
+        }
+    });
+
+    return tocado;
+}
+
+/**
+ * Decide si un campo en rojo es un fallo del jugador (quita vida):
+ * - escribió algo y está mal → sí;
+ * - entró, lo dejó vacío y pasó a otro campo o botón → sí;
+ * - está vacío y nunca entró en él (lo marca Enviar o Intro) → no;
+ * - está vacío y el foco se fue «a ninguna parte»: clic en una zona vacía
+ *   de la página o cambio de ventana justo después de acertar el campo
+ *   anterior → no.
+ *
+ * @param {HTMLElement} campo - Campo que ha pasado a rojo.
+ * @returns {boolean} true si hay que quitar una vida.
+ */
+function esFalloDelJugador(campo) {
+    if (tieneValor(campo)) {
+        return true;
+    }
+
+    if (!fueTocado(campo)) {
+        return false;
+    }
+
+    return !(ultimaSalida.campo === campo && ultimaSalida.sinDestino);
+}
+
+/**
  * Recibe los cambios de aria-invalid que ha visto el MutationObserver.
- * Solo cuenta los cambios de verdad: si un campo ya estaba en rojo y sigue
- * en rojo, no se pierde otra vida.
- * - pasa a "false" → ganarPuntos;
- * - pasa a "true"  → perderVida;
+ * Solo cuenta los cambios de verdad: si un campo ya estaba en verde y sigue
+ * en verde, no se gana otra moneda.
+ * - pasa a "false" → ganarMoneda;
+ * - pasa a "true"  → nada aquí: las vidas se quitan en comprobarSalida
+ *                    (focusout) y en comprobarEnvio (submit). El observador
+ *                    llega tarde (después de los eventos) y solo ve cambios,
+ *                    así que no puede quitar una vida al salir otra vez mal
+ *                    de un campo que ya estaba en rojo;
  * - se quita (Borrar, campo opcional vacío) → nada.
  *
  * @param {MutationRecord[]} cambios - Cambios observados.
@@ -548,11 +674,174 @@ function vigilarCampos(cambios) {
         }
 
         if (valorNuevo === "false") {
-            ganarPuntos(campo);
-        } else if (valorNuevo === "true") {
-            perderVida(campo);
+            ganarMoneda(campo);
         }
     }
+}
+
+/**
+ * Apunta de qué campo se sale. Se ejecuta en fase de CAPTURA, así que va
+ * antes que el focusout de inscripcion.js: cuando se valida el campo, ya
+ * consta como tocado.
+ *
+ * @param {FocusEvent} evento - Evento focusout; evento.target es el campo que se deja.
+ * @returns {void}
+ */
+function anotarSalida(evento) {
+    tocados.add(evento.target);
+    ultimaSalida.campo = evento.target;
+    ultimaSalida.sinDestino = evento.relatedTarget === null;
+}
+
+/**
+ * Se ejecuta al salir de un campo, DESPUÉS de que inscripcion.js lo haya validado.
+ * Si el campo ha quedado en rojo, se pierde una vida, aunque ya estuviera en rojo:
+ * cada vez que se sale mal de un campo cuesta un corazón.
+ * Las monedas no se tocan aquí: las sigue dando vigilarCampos.
+ *
+ * @param {FocusEvent} evento - Evento focusout; evento.target es el campo que se deja.
+ * @returns {void}
+ */
+function comprobarSalida(evento) {
+    const campo = evento.target;
+
+    if (partidaTerminada || campo.getAttribute("aria-invalid") !== "true") {
+        return;
+    }
+
+    // El error de #errores no es de este campo: el foco lo ha movido Enviar
+    // y inscripcion.js no ha validado este campo al salir.
+    if (leerMensajeError(campo) === "") {
+        return;
+    }
+
+    if (esFalloDelJugador(campo)) {
+        perderVida(campo);
+    }
+}
+
+/**
+ * Antes de que inscripcion.js valide el envío, apunta qué campos ya estaban en rojo.
+ *
+ * @param {HTMLFormElement} formulario - Formulario que se envía.
+ * @returns {void}
+ */
+function anotarRojosAntesDeEnviar(formulario) {
+    rojosAntesDeEnviar = new Set(formulario.querySelectorAll('[aria-invalid="true"]'));
+}
+
+/**
+ * Después de que inscripcion.js valide el envío: si un campo ha PASADO a rojo
+ * y es un fallo del jugador, se pierde una vida.
+ *
+ * @param {HTMLFormElement} formulario - Formulario que se envía.
+ * @returns {void}
+ */
+function comprobarEnvio(formulario) {
+    const rojos = formulario.querySelectorAll('[aria-invalid="true"]');
+    let i;
+
+    for (i = 0; i < rojos.length; i++) {
+        if (partidaTerminada) {
+            return;
+        }
+
+        if (!rojosAntesDeEnviar.has(rojos[i]) && esFalloDelJugador(rojos[i])) {
+            perderVida(rojos[i]);
+        }
+    }
+}
+
+/**
+ * Indica si un botón de radio es el que recibe el foco al llegar a su grupo:
+ * el marcado o, si no hay ninguno marcado, el primero (igual que con Tab).
+ *
+ * @param {HTMLFormElement} formulario - Formulario del grupo.
+ * @param {HTMLInputElement} radio - Botón de radio.
+ * @returns {boolean} true si es el que recibe el foco.
+ */
+function esRadioDeEntrada(formulario, radio) {
+    const selector = 'input[type="radio"][name="' + CSS.escape(radio.name) + '"]';
+    const marcado = formulario.querySelector(selector + ":checked");
+
+    return marcado !== null ? marcado === radio : formulario.querySelector(selector) === radio;
+}
+
+/**
+ * Indica si un elemento del formulario puede recibir el foco al pulsar Intro.
+ *
+ * @param {HTMLFormElement} formulario - Formulario.
+ * @param {Element} elemento - Candidato.
+ * @param {HTMLInputElement} actual - Campo en el que se ha pulsado Intro.
+ * @returns {boolean} true si puede recibir el foco.
+ */
+function puedeRecibirFoco(formulario, elemento, actual) {
+    if (elemento.matches("fieldset, output") || elemento.disabled || elemento.tabIndex < 0 || elemento.type === "hidden") {
+        return false;
+    }
+
+    if (elemento.closest("[hidden]") !== null) {
+        return false; // por ejemplo, #grupo-referencias-otros mientras está oculto
+    }
+
+    if (elemento.type === "radio") {
+        return elemento.name !== actual.name && esRadioDeEntrada(formulario, elemento);
+    }
+
+    return true;
+}
+
+/**
+ * Busca el siguiente elemento del formulario que puede recibir el foco.
+ *
+ * @param {HTMLFormElement} formulario - Formulario.
+ * @param {HTMLInputElement} actual - Campo en el que se ha pulsado Intro.
+ * @returns {Element | null} El siguiente elemento, o null si no hay.
+ */
+function buscarSiguiente(formulario, actual) {
+    const elementos = formulario.elements;
+    let encontrado = false;
+    let i;
+
+    for (i = 0; i < elementos.length; i++) {
+        if (encontrado && puedeRecibirFoco(formulario, elementos[i], actual)) {
+            return elementos[i];
+        }
+
+        if (elementos[i] === actual) {
+            encontrado = true;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Intro en un campo lleva al siguiente, como Tab, en vez de enviar el formulario.
+ * Al mover el foco salta el focusout: el campo se valida y da moneda o quita vida.
+ * En los botones (Enviar, Borrar), en los <select> y en el <textarea>
+ * Intro sigue haciendo lo de siempre.
+ *
+ * @param {HTMLFormElement} formulario - Formulario.
+ * @param {KeyboardEvent} evento - Evento keydown.
+ * @returns {void}
+ */
+function saltarConIntro(formulario, evento) {
+    const campo = evento.target;
+    let siguiente;
+
+    if (evento.key !== "Enter" || evento.isComposing || !campo.matches("input") || TIPOS_SIN_SALTO.includes(campo.type)) {
+        return;
+    }
+
+    siguiente = buscarSiguiente(formulario, campo);
+
+    if (siguiente === null) {
+        return;
+    }
+
+    evento.preventDefault(); // Intro no envía el formulario
+    siguiente.focus();
 }
 
 /**
@@ -569,6 +858,7 @@ function iniciarJuego() {
     crearMarcador();
     pintarVidas();
     pintarPuntos();
+    pintarMonedas();
 
     observador.observe(formulario, {
         subtree: true, // todos los campos de dentro del formulario
@@ -577,7 +867,43 @@ function iniciarJuego() {
         attributeOldValue: true, // y recordar el valor anterior
     });
 
+    // Orden al salir de un campo:
+    // 1. anotarSalida (captura): se apunta como tocado ANTES de validarlo;
+    // 2. focusout de inscripcion.js: lo valida y lo pinta de verde o rojo;
+    // 3. comprobarSalida (este script se carga después): si está en rojo, −1 vida.
+    // Un campo cuenta como tocado al SALIR de él: así no cuenta el foco que
+    // pone Enviar en el primer campo con error.
+    formulario.addEventListener(
+        "focusout",
+        (evento) => {
+            anotarSalida(evento);
+        },
+        { capture: true },
+    );
+
+    formulario.addEventListener("focusout", (evento) => {
+        comprobarSalida(evento);
+    });
+
+    // Mismo orden al enviar: antes y después de la validación de inscripcion.js
+    formulario.addEventListener(
+        "submit",
+        () => {
+            anotarRojosAntesDeEnviar(formulario);
+        },
+        { capture: true },
+    );
+
+    formulario.addEventListener("submit", () => {
+        comprobarEnvio(formulario);
+    });
+
+    formulario.addEventListener("keydown", (evento) => {
+        saltarConIntro(formulario, evento);
+    });
+
     formulario.addEventListener("reset", () => {
+        tocados.clear();
         reiniciarJuego();
     });
 }
