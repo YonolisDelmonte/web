@@ -96,6 +96,16 @@ export const PATRON_TELEFONO = /^[6789]\d{8}$/;
  */
 export const PATRON_CP = /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/;
 
+/**
+ * Correo electrónico: algo@algo.algo, sin espacios.
+ * - [^\s@]+   → uno o más caracteres que no son espacios ni @.
+ * - @         → una arroba.
+ * - \.[^\s@]{2,} → un punto y al menos dos caracteres (es, com, info…).
+ * Es un patrón sencillo: comprueba la forma, no que el correo exista.
+ * @type {RegExp}
+ */
+export const PATRON_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 // ─────────────────────────────────────────────────────────────
 //      --- Longitud máxima por defecto ---
 // ─────────────────────────────────────────────────────────────

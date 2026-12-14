@@ -34,6 +34,8 @@ import { validarTexto } from "./validar/validarTexto.js";
 import { validarTelefono } from "./validar/validarTelefono.js";
 import { validarCp } from "./validar/validarCp.js";
 import { leer, estaVacio } from "./validar/utils.js";
+import { validarEmail } from "./validar/validarEmail.js";
+import { validarIgual } from "./validar/validarIgual.js";
 
 // ─────────────────────────────────────────────────────────────
 //      --- Constantes y variables del script ---
@@ -54,6 +56,9 @@ const VALIDACIONES = [
     { clase: ".validar-texto", validar: validarTexto }, // #nombre, #apellidos
     { clase: ".validar-telefono", validar: validarTelefono }, // #telefono
     { clase: ".validar-cp", validar: validarCp }, // #cp
+    { clase: ".validar-email", validar: validarEmail }, // #email, #email2
+    { clase: ".validar-email", validar: validarEmail }, // #email, #email2
+    { clase: ".validar-igual", validar: validarIgual }, // #email2, #password2
 ];
 
 /**
