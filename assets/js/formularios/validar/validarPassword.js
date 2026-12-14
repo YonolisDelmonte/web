@@ -1,30 +1,39 @@
+/**
+ * Validación de campos de contraseña.
+ *
+ * @module validarPassword
+ */
+
 import { estaVacio, longitudCorrecta, calcularMinimo, calcularMaximo, crearMensajeLongitud, PATRON_MAYUSCULA, PATRON_MINUSCULA, PATRON_NUMERO, PATRON_ESPECIAL } from "./utils.js";
 
 /**
- * Valida una contraseña.
+ * Valida la contraseña escrita en un campo de formulario y devuelve el
+ * mensaje del primer error encontrado.
  *
- * Comprueba, en este orden:
- * 1. si está vacía: error si el campo es obligatorio; correcto si es opcional;
- * 2. que la longitud esté entre minlength y maxlength (en el HTML, 8 y 64);
- * 3. que tenga al menos una mayúscula;
- * 4. que tenga al menos una minúscula;
- * 5. que tenga al menos un número;
- * 6. que tenga al menos un carácter especial (! @ # $ % & * ?…).
+ * Las comprobaciones se hacen en este orden y se detienen en la primera que falla:
+ * 1. Campo obligatorio vacío.
+ * 2. Campo opcional vacío (se considera válido).
+ * 3. Longitud dentro de los límites del campo.
+ * 4. Al menos una letra mayúscula.
+ * 5. Al menos una letra minúscula.
+ * 6. Al menos un número.
+ * 7. Al menos un carácter especial.
  *
- * La contraseña NO se recorta con leer(): un espacio al principio o al final
- * también forma parte de ella. Por eso se usa campo.value tal cual.
+ * Los límites de longitud se obtienen con `calcularMinimo` y `calcularMaximo`,
+ * y los patrones de caracteres se definen en `utils.js`.
  *
- * @param {HTMLInputElement} campo - Campo del formulario (type="password").
- * @returns {string} El mensaje del primer error, o "" si el campo es correcto.
+ * La función no modifica el campo ni muestra el mensaje en la página.
+ *
+ * @param {HTMLInputElement} campo - Campo de contraseña a validar. Se leen su
+ *     valor (`value`) y si es obligatorio (`required`).
+ * @returns {string} Mensaje de error, o una cadena vacía (`""`) si la
+ *     contraseña es válida o si el campo es opcional y está vacío.
+ *
  * @example
- * // campo.value = "Secreto24!"
- * validarPassword(campo); // ""
- * // campo.value = "secreto24!"
- * validarPassword(campo); // "debe tener al menos una mayúscula"
- * // campo.value = "Secreto24"
- * validarPassword(campo); // "debe tener al menos un carácter especial (! @ # $ % & * ?…)"
- * // campo.value = "Secret!"
- * validarPassword(campo); // "debe tener entre 8 y 64 caracteres"
+ * const campo = document.querySelector("#password");
+ * const error = validarPassword(campo);
+ * campo.setCustomValidity(error);
+ * campo.reportValidity();
  */
 export function validarPassword(campo) {
     const texto = campo.value;
