@@ -106,6 +106,40 @@ export const PATRON_CP = /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/;
  */
 export const PATRON_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Contraseña: al menos una letra mayúscula, de cualquier idioma (también Ñ, Ç…).
+ * - \p{Lu} → una letra mayúscula (Letter, uppercase).
+ * - Sin ^ ni $: basta con que haya UNA en cualquier sitio.
+ * La bandera u (Unicode) es obligatoria para usar \p{…}.
+ * @type {RegExp}
+ */
+export const PATRON_MAYUSCULA = /\p{Lu}/u;
+
+/**
+ * Contraseña: al menos una letra minúscula, de cualquier idioma (también ñ, ç…).
+ * - \p{Ll} → una letra minúscula (Letter, lowercase).
+ * @type {RegExp}
+ */
+export const PATRON_MINUSCULA = /\p{Ll}/u;
+
+/**
+ * Contraseña: al menos un número.
+ * - \d → un dígito del 0 al 9.
+ * @type {RegExp}
+ */
+export const PATRON_NUMERO = /\d/;
+
+/**
+ * Contraseña: al menos un carácter especial: ! @ # $ % & * ? - _ . , ; : …
+ * Cuenta como especial todo lo que NO es letra, número ni espacio:
+ * - [^ … ]  → cualquier carácter menos los de dentro;
+ * - \p{L}   → una letra de cualquier idioma;
+ * - \p{N}   → un número;
+ * - \s      → un espacio (un espacio no cuenta como carácter especial).
+ * @type {RegExp}
+ */
+export const PATRON_ESPECIAL = /[^\p{L}\p{N}\s]/u;
+
 // ─────────────────────────────────────────────────────────────
 //      --- Longitud máxima por defecto ---
 // ─────────────────────────────────────────────────────────────

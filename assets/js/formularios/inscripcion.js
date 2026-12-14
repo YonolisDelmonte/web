@@ -36,6 +36,7 @@ import { validarCp } from "./validar/validarCp.js";
 import { leer, estaVacio } from "./validar/utils.js";
 import { validarEmail } from "./validar/validarEmail.js";
 import { validarIgual } from "./validar/validarIgual.js";
+import { validarPassword } from "./validar/validarPassword.js";
 
 // ─────────────────────────────────────────────────────────────
 //      --- Constantes y variables del script ---
@@ -57,7 +58,7 @@ const VALIDACIONES = [
     { clase: ".validar-telefono", validar: validarTelefono }, // #telefono
     { clase: ".validar-cp", validar: validarCp }, // #cp
     { clase: ".validar-email", validar: validarEmail }, // #email, #email2
-    { clase: ".validar-email", validar: validarEmail }, // #email, #email2
+    { clase: ".validar-password", validar: validarPassword }, // #password
     { clase: ".validar-igual", validar: validarIgual }, // #email2, #password2
 ];
 
@@ -342,6 +343,15 @@ function iniciar() {
         limpiarTodo();
         desmarcarTodos(formulario);
     });
+}
+
+function iniciar() {
+    const formulario = document.querySelector("#form-inscripcion");
+
+    // el JavaScript ha cargado: apaga los globos del navegador y valida él
+    formulario.noValidate = true;
+
+    // … los addEventListener de siempre …
 }
 
 iniciar();
