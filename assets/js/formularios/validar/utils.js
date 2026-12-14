@@ -140,6 +140,80 @@ export const PATRON_NUMERO = /\d/;
  */
 export const PATRON_ESPECIAL = /[^\p{L}\p{N}\s]/u;
 
+/**
+ * DNI: 8 números y una letra mayúscula ("12345678Z").
+ * - (\d{8})  → el número; los paréntesis lo guardan para leerlo después.
+ * - ([A-Z])  → la letra de control.
+ * @type {RegExp}
+ */
+export const PATRON_DNI = /^(\d{8})([A-Z])$/;
+
+/**
+ * NIE (extranjeros residentes): X, Y o Z, 7 números y una letra ("X1234567L").
+ * - ([XYZ])  → la letra inicial, que luego se cambia por 0, 1 o 2.
+ * - (\d{7})  → el número.
+ * - ([A-Z])  → la letra de control.
+ * @type {RegExp}
+ */
+export const PATRON_NIE = /^([XYZ])(\d{7})([A-Z])$/;
+
+/**
+ * Letras de control del DNI, en orden: la posición es el resto de dividir
+ * el número entre 23. Es la tabla oficial del Ministerio del Interior:
+ * resto 0 → T, resto 1 → R, … resto 22 → E.
+ * @type {string}
+ */
+export const LETRAS_DNI = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+/**
+ * Número que sustituye a la letra inicial de un NIE para calcular su letra.
+ * @type {Object<string, string>}
+ */
+export const NUMEROS_NIE = { X: "0", Y: "1", Z: "2" };
+
+/**
+ * Separa un DNI o un NIE en su número y su letra de control.
+ * En un NIE, la letra inicial se cambia antes por su número (X → 0, Y → 1,
+ * Z → 2), como manda el algoritmo oficial.
+ *
+ * @param {string} texto - DNI o NIE en mayúsculas, sin espacios.
+ * @returns {{numero: number, letra: string} | null}
+ *   El número y la letra, o null si el texto no es ni un DNI ni un NIE.
+ * @example
+ * separarDni("12345678Z"); // { numero: 12345678, letra: "Z" }
+ * separarDni("X1234567L"); // { numero: 1234567, letra: "L" }   ("0" + "1234567")
+ * separarDni("Y1234567X"); // { numero: 11234567, letra: "X" }  ("1" + "1234567")
+ * separarDni("1234-678Z"); // null
+ */
+export function separarDni(texto) {
+    const dni = PATRON_DNI.exec(texto);
+    const nie = PATRON_NIE.exec(texto);
+
+    if (dni !== null) {
+        return { numero: Number(dni[1]), letra: dni[2] };
+    }
+
+    if (nie !== null) {
+        return { numero: Number(NUMEROS_NIE[nie[1]] + nie[2]), letra: nie[3] };
+    }
+
+    return null;
+}
+
+/**
+ * Calcula la letra de control de un número de DNI (o de NIE ya convertido):
+ * se divide entre 23 y el resto indica la posición en LETRAS_DNI.
+ * El operador % da el resto de una división.
+ *
+ * @param {number} numero - Número del DNI.
+ * @returns {string} La letra que le corresponde.
+ * @example
+ * calcularLetraDni(12345678); // "Z"  (12345678 % 23 = 14 → Z)
+ */
+export function calcularLetraDni(numero) {
+    return LETRAS_DNI[numero % 23];
+}
+
 // ─────────────────────────────────────────────────────────────
 //      --- Longitud máxima por defecto ---
 // ─────────────────────────────────────────────────────────────

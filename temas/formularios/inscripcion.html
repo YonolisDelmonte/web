@@ -61,7 +61,7 @@
                                     </li>
                                     <li>
                                         <label for="dni">DNI o NIE</label>
-                                        <input type="text" name="dni" id="dni" class="validar-dni" maxlength="9" placeholder="12345678Z" required />
+                                        <input type="text" name="dni" id="dni" class="validar-dni" minlength="9" maxlength="9" pattern="[0-9]{8}[A-Za-z]|[XYZxyz][0-9]{7}[A-Za-z]" title="DNI: 8 números y una letra. NIE: X, Y o Z, 7 números y una letra" placeholder="12345678Z" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="ayuda-dni" required />
                                     </li>
                                     <li>
                                         <label for="fecha-nacimiento">Fecha de nacimiento</label>
