@@ -89,6 +89,11 @@ nav.principal {
         flex-direction: column;
         width: 100%;
 
+        /* El nav es fijo: si el menú abierto no cabe, se desplaza dentro de la pantalla */
+        max-height: calc(100vh - 3.5rem);
+        max-height: calc(100dvh - 3.5rem);
+        overflow-y: auto;
+
         & li {
             width: 100%;
             border-bottom: 1px solid;
@@ -127,6 +132,10 @@ nav.principal {
             flex-direction: row;
             justify-content: center;
             align-items: center;
+
+            /* En escritorio el submenú es absoluto: no se puede recortar */
+            max-height: none;
+            overflow: visible;
 
             & > li {
                 position: relative;
@@ -171,7 +180,7 @@ nav.principal {
     & > ul {
         background-color: aqua;
 
-        &li > ul {
+        & > li > ul {
             background-color: darkgreen;
 
             & > li > a {

@@ -1,3 +1,11 @@
+/* Con box-sizing: content-box, width:100% + padding se sale de la pantalla
+   (header.portada h2, body > nav, textarea…): se usa border-box en todo */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 /* Underline From Center */
 .ww-underline,
 a {
@@ -8,6 +16,7 @@ a {
     box-shadow: 0 0 1px rgba(0, 0, 0, 0);
     position: relative;
     overflow: hidden;
+    max-width: 100%; /* un enlace largo no ensancha la página */
 
     &::before {
         content: "";
@@ -64,6 +73,7 @@ a {
 
 main {
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 body {
@@ -90,6 +100,8 @@ body {
 
         & nav.principal {
             padding-right: 6vw;
+            /* deja libre el sitio del logo (el header está encima, fijo) */
+            padding-left: calc(4vw + 3rem * var(--logo-ratio) + 1rem);
         }
 
         & main > section > article {
@@ -107,6 +119,7 @@ body {
 
         & nav.principal {
             padding-right: 10vw;
+            padding-left: calc(10vw + 3rem * var(--logo-ratio) + 1rem);
         }
 
         & main > section > article {
@@ -124,6 +137,10 @@ body {
     & > nav {
         z-index: 2;
     }
+}
+
+body {
+    margin: 0; /* el margen por defecto (8px) hacía scroll en pantallas justas */
 }
 
 body > header,
@@ -178,6 +195,7 @@ body > nav {
 body main {
     min-height: 100%;
     min-height: calc(100vh - 3.5rem);
+    min-height: calc(100dvh - 3.5rem);
     height: auto;
     margin-top: 3.5rem;
     width: 100%;
@@ -192,7 +210,7 @@ span {
 
 /* Font Size */
 html {
-    font-size: 16px;
+    font-size: 100%; /* respeta el tamaño de letra que el usuario eligió en el navegador */
 
     & body {
         line-height: 1.6;
@@ -201,6 +219,7 @@ html {
 
 h2 {
     font-size: var(--font-size-xxxl);
+    overflow-wrap: break-word; /* palabras largas no se salen en móvil */
 }
 
 h3 {

@@ -10,7 +10,7 @@
     padding: 45px 8% 20px;
     box-sizing: border-box;
 
-    width: min(94%, var(--container-width));
+    width: min(94%, var(--container-width, 1200px)); /* --container-width no estaba definida */
     margin: 0 auto;
 }
 
@@ -25,10 +25,16 @@
     padding-bottom: 35px;
 }
 
+/* Una columna nunca debe ensanchar la cuadrícula (emails largos, etc.) */
+.footer-container > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 /* Marca */
 
 .footer-brand h2 {
-    font-size: 19px;
+    font-size: 1.25rem;
     font-weight: 800;
     letter-spacing: 1px;
     margin: 0 0 15px;
@@ -36,9 +42,9 @@
 
 .footer-brand p {
     color: #bdbdbd;
-    font-size: 11px;
+    font-size: 0.875rem;
     line-height: 1.7;
-    max-width: 220px;
+    max-width: 18rem;
 }
 
 /* Redes sociales */
@@ -50,15 +56,15 @@
 }
 
 .footer-social a {
-    width: 25px;
-    height: 25px;
+    width: 2rem;
+    height: 2rem;
     /* border: 1px solid #777; */
     /* border-radius: 50%; */
     display: flex;
     align-items: center;
     justify-content: center;
     color: #ffffff;
-    font-size: 10px;
+    font-size: 1rem;
     text-decoration: none;
     transition: all 0.3s ease;
 }
@@ -72,7 +78,7 @@
 
 .footer-column h3,
 .footer-contact h3 {
-    font-size: 11px;
+    font-size: 1rem;
     font-weight: 600;
     margin: 5px 0 18px;
     color: #ffffff;
@@ -90,7 +96,7 @@
 
 .footer-column a {
     color: #bdbdbd;
-    font-size: 10px;
+    font-size: 0.875rem;
     text-decoration: none;
     transition: color 0.3s ease;
 }
@@ -103,7 +109,7 @@
 
 .footer-contact p {
     color: #bdbdbd;
-    font-size: 10px;
+    font-size: 0.875rem;
     line-height: 1.7;
 }
 
@@ -121,7 +127,7 @@
 
 .footer-bottom p,
 .footer-bottom a {
-    font-size: 9px;
+    font-size: 0.8125rem;
     color: #999999;
 }
 

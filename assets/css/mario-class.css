@@ -252,7 +252,8 @@ body.jsMario {
                     gap: 8px;
                 }
 
-                .btn {
+                /* Mismo selector que el de la sección 2.3.2: si no, el original gana por especificidad */
+                .lista-botones li .btn {
                     padding: 10px 14px;
                 }
             }

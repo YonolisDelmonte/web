@@ -64,6 +64,7 @@ body.jsMario {
 
                     /* Ocupa toda la pantalla, aunque su contenedor sea más estrecho */
                     width: 100vw;
+                    height: calc(100vh - var(--alto-menu));
                     height: calc(100dvh - var(--alto-menu));
                     margin-inline: calc(50% - 50vw);
                     scroll-margin-top: var(--alto-menu);
@@ -532,8 +533,8 @@ body.jsMario {
     body.jsMario main > section.marioClass {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 15rem;
-        grid-template-rows: repeat(3, auto);
-        align-content: center;
+        /* filas vacías arriba y abajo: los botones quedan centrados y el escenario ocupa todo el alto */
+        grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
         height: calc(100vh - var(--alto-menu));
         height: calc(100dvh - var(--alto-menu));
         margin-bottom: 0;
@@ -556,7 +557,7 @@ body.jsMario {
         article.game {
             display: flex;
             grid-column: 1;
-            grid-row: 1 / span 3;
+            grid-row: 1 / -1;
             min-height: 0;
             padding: 0;
         }
@@ -604,6 +605,18 @@ body.jsMario {
 
             .lista-botones {
                 gap: 5px;
+            }
+
+            &.creacion {
+                grid-row: 2;
+            }
+
+            &.movimiento {
+                grid-row: 3;
+            }
+
+            &.transformaciones {
+                grid-row: 4;
             }
         }
 

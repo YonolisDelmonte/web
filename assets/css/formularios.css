@@ -14,11 +14,13 @@ form.form {
     --radio: 5px;
 
     display: inline-block;
+    max-width: 100%;
 
     /* ========== Estructura: fieldset, legend, listas ========== */
     & fieldset {
         margin: 1em;
         border-radius: var(--radio);
+        min-width: 0; /* por defecto un fieldset no se encoge y ensancha la página */
 
         /* Resalta el grupo completo si contiene un campo con error */
         &:has([aria-invalid="true"]) {
@@ -97,6 +99,7 @@ form.form {
     /* Reglas comunes a input, textarea y select */
     & :is(input, textarea, select) {
         margin-top: 1em;
+        max-width: 100%;
 
         &:focus {
             outline: none;
@@ -138,7 +141,7 @@ form.form {
 
     & select {
         padding: 0.5em 1em;
-        min-width: 15em;
+        min-width: min(15em, 100%);
         max-width: 100%;
         font: inherit;
         border: var(--borde-control);
@@ -188,6 +191,40 @@ form.form {
         &.danger {
             display: block;
             color: tomato;
+        }
+    }
+}
+
+/* ========== Móvil: menos sangrías y un campo por línea ========== */
+@media (max-width: 600px) {
+    form.form {
+        display: block;
+
+        & fieldset {
+            margin: 0.5em 0;
+            padding: 0.5em;
+
+            & legend {
+                margin: 0.5em 0.25em 0;
+                padding: 0.5em 0.75em;
+            }
+        }
+
+        & ul {
+            padding: 0.5em 0;
+
+            & li {
+                display: block;
+                padding: 0.4em 0;
+            }
+
+            &.enviar li {
+                padding: 0.5em 0;
+            }
+        }
+
+        & :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="reset"], [type="button"]), textarea, select) {
+            width: 100%;
         }
     }
 }

@@ -33,7 +33,7 @@ ul.galeria {
     gap: 1rem;
 
     & li {
-        min-width: 20rem;
+        min-width: min(20rem, 100%); /* en pantallas de 320px 20rem no cabía */
         height: 15rem;
         flex: 1;
 
@@ -139,6 +139,31 @@ article.carrusel-container {
     article.carrusel-container {
         & ul.carrusel {
             width: 60%;
+        }
+    }
+}
+
+/* Móvil (< 480px): antes no había imagen; se usa la miniatura */
+article.carrusel-container {
+    ul.carrusel {
+        & li:nth-child(1) figure::before {
+            background-image: var(--carrousel-1--thumb);
+        }
+
+        & li:nth-child(2) figure::before {
+            background-image: var(--carrousel-2--thumb);
+        }
+
+        & li:nth-child(3) figure::before {
+            background-image: var(--carrousel-3--thumb);
+        }
+
+        & li:nth-child(4) figure::before {
+            background-image: var(--carrousel-4--thumb);
+        }
+
+        & li:nth-child(5) figure::before {
+            background-image: var(--carrousel-5--thumb);
         }
     }
 }

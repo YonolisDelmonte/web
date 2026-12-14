@@ -12,13 +12,15 @@
     --juego-rojo: #e8283c;
     --juego-verde: #2ecc71;
     --juego-sombra: 3px 3px 0 #000;
+    --juego-alto-menu: 3.5rem; /* menú fijo de la web (estilos.css) */
 }
 
 /* ========== Marcador fijo: vidas, puntos y sonido ========== */
 
 .juego-marcador {
     position: fixed;
-    top: 12px;
+    /* debajo del menú fijo: antes lo tapaba (en móvil, el botón hamburguesa) */
+    top: calc(var(--juego-alto-menu) + 8px);
     right: 12px;
     z-index: 1000;
     display: flex;
@@ -148,6 +150,10 @@
 
 .juego-ventana {
     max-width: min(560px, 90vw);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto; /* en móvil horizontal no cabe entera */
+    overflow-wrap: anywhere;
     padding: 32px 28px;
     text-align: center;
     font-family: var(--juego-fuente);
@@ -464,7 +470,7 @@
     .juego-marcador {
         left: 8px;
         right: 8px;
-        top: 8px;
+        top: calc(var(--juego-alto-menu) + 6px);
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 8px;
@@ -511,4 +517,9 @@
     gap: 6px;
     color: var(--juego-amarillo);
     text-shadow: var(--juego-sombra);
+}
+
+/* El mapa fijo de abajo no debe tapar el final de la página (pie, botones) */
+body:has(.juego-mapa) {
+    padding-bottom: 4rem;
 }
