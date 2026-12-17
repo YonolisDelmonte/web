@@ -1,0 +1,188 @@
+@charset "UTF-8";
+
+:root {
+    --noscript-img-1: url("../img/playa/beach-2-far.png");
+    --noscript-img-2: url("../img/playa/beach-1-sky.png");
+}
+
+/* Efecto hover-effect (Codrops). Cargar después de estilos.css.
+   Lo usa assets/js/effects/tympanus.js, que pone --proporcion en cada figura */
+
+section.tympanus-js {
+    display: flex;
+    flex-direction: column;
+
+    /* Móvil: figura arriba y texto debajo (orden del HTML) */
+    & .tympanus-js-item {
+        --fondo: #12161e;
+        --texto: white;
+
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 5vh;
+    }
+
+    /* Segundo texto, en claro */
+    & .tympanus-js-item:nth-of-type(even) {
+        --fondo: #efe9dd;
+        --texto: #12161e;
+    }
+
+    & .tympanus-js-item-text {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(1rem, 3vw, 3rem);
+        background-color: var(--fondo);
+        color: var(--texto);
+        min-height: 40svh;
+
+        & ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 0 0 1rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        & a {
+            color: inherit;
+        }
+
+        & h2 {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.25rem, 2.2vw, 2rem);
+            line-height: 1.15;
+        }
+
+        & p {
+            margin: 0 0 1rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+    }
+
+    /* La foto la pinta el JS en un <canvas>; el CSS solo da forma a la caja */
+    & .hover-js {
+        position: relative;
+        width: 100%;
+        aspect-ratio: var(--proporcion, 3 / 2);
+        overflow: hidden;
+        margin: 0;
+
+        & canvas {
+            position: absolute;
+            inset: 0;
+        }
+
+        & figcaption {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 16%;
+            background-color: rgb(0 0 0 / 0.35);
+            color: white;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1;
+            text-align: left;
+        }
+    }
+
+    /* Dos columnas: foto | texto / texto | foto */
+    @media (width >= 48rem) {
+        & .tympanus-js-item {
+            flex-direction: row;
+            margin: 0;
+
+            & .tympanus-js-item-text {
+                min-height: auto;
+            }
+        }
+
+        /* Mitad exacta para cada bloque, con el padding incluido */
+        & .tympanus-js-item > * {
+            box-sizing: border-box;
+            flex: 0 0 50%;
+            min-width: 0;
+        }
+
+        /* Sin estirar: la foto conserva siempre su proporción */
+        & .hover-js {
+            align-self: flex-start;
+        }
+
+        & .tympanus-js-item:nth-of-type(even) > .hover-js {
+            order: 1;
+        }
+    }
+}
+
+section.tympanus-js {
+    & noscript {
+        /* Con JS activo el navegador nunca lo muestra: estos estilos
+           solo se aplican con el JavaScript bloqueado */
+        display: block;
+
+        & > figure {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            margin: 0;
+            overflow: hidden;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-position: center;
+                background-size: cover;
+                transition: transform 0.2s ease;
+            }
+
+            &:hover::before {
+                transform: scale(1.2);
+            }
+            &.distorsion-1::before {
+                background-image: var(--noscript-img-1);
+            }
+            &.distorsion-2::before {
+                background-image: var(--noscript-img-2);
+            }
+
+            & figcaption {
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                box-sizing: border-box;
+                margin: 0;
+                padding: 16%;
+                background-color: rgb(0 0 0 / 0.35);
+                color: white;
+                font-size: clamp(2rem, 5vw, 4rem);
+                font-weight: 700;
+                line-height: 1;
+                text-align: left;
+            }
+        }
+
+        /* Oculta el .hover-js solo cuando el <noscript> trae su figure */
+        &:has(> figure) + figure {
+            display: none;
+        }
+    }
+
+    @media (width >= 48rem) {
+        & noscript {
+            align-self: flex-start;
+        }
+        & .tympanus-js-item:nth-of-type(even) > noscript {
+            order: 1;
+        }
+    }
+}

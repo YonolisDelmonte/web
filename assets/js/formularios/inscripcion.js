@@ -38,6 +38,9 @@ import { validarEmail } from "./validar/validarEmail.js";
 import { validarIgual } from "./validar/validarIgual.js";
 import { validarPassword } from "./validar/validarPassword.js";
 import { validarDni } from "./validar/validarDni.js";
+import { validarModalidad } from "./validar/validarModalidad.js";
+import { validarCasillas } from "./validar/validarCasillas.js";
+import { estaSinRellenar } from "./validar/utils.js";
 
 // ─────────────────────────────────────────────────────────────
 //      --- Constantes y variables del script ---
@@ -63,7 +66,9 @@ const VALIDACIONES = [
     { clase: ".validar-igual", validar: validarIgual }, // #email2, #password2
     { clase: ".validar-texto", validar: validarTexto }, // #nombre, #apellidos
     { clase: ".validar-dni", validar: validarDni }, // #dni
-    { clase: ".validar-nacimiento", validar: validarNacimiento }, // #fecha-nacimiento
+    { clase: ".validar-modalidad", validar: validarModalidad }, // #modalidad
+    { clase: ".validar-casillas", validar: validarCasillas }, // fieldset#temas
+    { clase: ".validar-casillas", validar: estaSinRellenar }, // fieldset#temas
 ];
 
 /**
@@ -347,15 +352,6 @@ function iniciar() {
         limpiarTodo();
         desmarcarTodos(formulario);
     });
-}
-
-function iniciar() {
-    const formulario = document.querySelector("#form-inscripcion");
-
-    // el JavaScript ha cargado: apaga los globos del navegador y valida él
-    formulario.noValidate = true;
-
-    // … los addEventListener de siempre …
 }
 
 iniciar();

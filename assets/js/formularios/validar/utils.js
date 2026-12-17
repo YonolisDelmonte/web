@@ -333,3 +333,24 @@ export function crearMensajeLongitud(minimo, maximo) {
 
     return "debe tener entre " + minimo + " y " + maximo + " caracteres";
 }
+
+/**
+ * Indica si un campo está sin rellenar. Sirve para cualquier campo:
+ * - un grupo (<fieldset>) está sin rellenar si no tiene ninguna opción marcada;
+ *   un fieldset no tiene .value, por eso no se puede usar leer();
+ * - cualquier otro campo, si su valor está vacío y no tiene nada escrito
+ *   a medias (una fecha incompleta tiene value "", pero validity.badInput).
+ *
+ * @param {HTMLElement} campo - Campo o <fieldset> que se comprueba.
+ * @returns {boolean} true si el usuario no ha rellenado nada.
+ * @example
+ * estaSinRellenar(document.querySelector("#temas")); // true si no hay ninguna marcada
+ * estaSinRellenar(document.querySelector("#nombre")); // true si está vacío
+ */
+export function estaSinRellenar(campo) {
+    if (campo.matches("fieldset")) {
+        return campo.querySelector("input:checked") === null;
+    }
+
+    return estaVacio(leer(campo)) && !campo.validity.badInput;
+}

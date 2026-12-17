@@ -42,7 +42,7 @@
                 </header>
 
                 <article class="cuestionario">
-                    <h3>Validación de formulario</h3>
+                    <h3>Validación de formularioo</h3>
 
                     <form action="../../pages/enviados.html" method="get" class="form" id="form-inscripcion">
                         <fieldset>
@@ -193,7 +193,7 @@
                                     </li>
                                 </ul>
                             </fieldset>
-                            <fieldset id="temas" class="validar-casillas">
+                            <fieldset id="temas" class="validar-casillas" aria-describedby="ayuda-temas" data-required>
                                 <legend>¿Qué temas te interesan?</legend>
                                 <ul>
                                     <li>
@@ -217,6 +217,7 @@
                                         <label for="interes-5">Marketing Digital</label>
                                     </li>
                                 </ul>
+                                <p id="ayuda-temas" class="info">Marca al menos un tema.</p>
                             </fieldset>
                             <fieldset>
                                 <legend>¿En qué modalidad quieres realizar el curso?</legend>
@@ -285,7 +286,7 @@
         <script type="module" src="../../assets/js/includes.html.js"></script>
         <script type="module" src="../../assets/js/formularios/inscripcion.js"></script>
         <!-- Juego retro: marioExtras.js importa marioValidaciones.js. Para quitar el juego, borrar esta línea -->
-        <script type="module" src="../../assets/js/formularios/marioValidaciones/marioExtras.js"></script>
+        <!-- <script type="module" src="../../assets/js/formularios/marioValidaciones/marioExtras.js"></script> -->
         <!-- <script type="module" src="../../assets/js/formularios/prueba.js"></script> -->
     </body>
 </html>

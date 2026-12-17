@@ -1,0 +1,97 @@
+@charset "UTF-8";
+
+:root {
+    --capa-atropos-0: url("../img/playa/beach-1-sky.png");
+    --capa-atropos-1: url("../img/playa/beach-2-far.png");
+    --capa-atropos-2: url("../img/playa/beach-3-middle.png");
+    --capa-atropos-3: url("../img/playa/beach-4-near.png");
+}
+
+.my-atropos {
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+
+    /* Todas las capas sobresalen de la caja para no enseñar los bordes */
+    & .img-before {
+        position: absolute;
+        inset: 8% -25% -10%;
+        width: auto;
+        height: auto;
+        max-width: none;
+        margin: 0;
+        aspect-ratio: auto;
+        background-color: transparent;
+        /* permite usar cqh (alto de la capa) en la animación */
+        container-type: size;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--imagen);
+            background-repeat: repeat-x;
+            background-position: center bottom;
+            background-size: auto 100%; /* llena el alto; se repite a lo ancho */
+            image-rendering: pixelated; /* pixel art nítido */
+        }
+    }
+
+    & .atropos-0 {
+        --imagen: var(--capa-atropos-0);
+        inset: -10% -25%;
+    }
+
+    & .atropos-1 {
+        --imagen: var(--capa-atropos-1);
+
+        &::before {
+            animation: desplazar-capa 40s linear infinite;
+        }
+    }
+
+    & .atropos-2 {
+        --imagen: var(--capa-atropos-2);
+
+        &::before {
+            animation: desplazar-capa 16s linear infinite;
+        }
+    }
+
+    & .atropos-3 {
+        --imagen: var(--capa-atropos-3);
+
+        &::before {
+            animation: desplazar-capa 8s linear infinite;
+        }
+    }
+
+    & figcaption {
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        top: 12%;
+        text-align: center;
+        color: white;
+        font-size: clamp(1.25rem, 4vw, 2.25rem);
+        font-weight: 700;
+        text-shadow: 0 2px 8px rgb(0 0 0 / 0.8);
+    }
+}
+
+/* Avanza justo el ancho de una imagen (16:9), así el bucle no se nota */
+@keyframes desplazar-capa {
+    from {
+        background-position-x: 0;
+    }
+    to {
+        background-position-x: calc(-100cqh * 16 / 9);
+    }
+}
+
+/* Sin movimiento automático si el usuario lo ha pedido en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    .my-atropos .img-before::before {
+        animation: none !important;
+    }
+}

@@ -228,3 +228,19 @@ form.form {
         }
     }
 }
+
+& fieldset {
+    /* …lo que ya había… */
+
+    /* Grupo de casillas validado como un todo (fieldset#temas):
+       aria-invalid lo lleva el fieldset, no cada casilla */
+    &[aria-invalid="true"] {
+        border: 2px solid var(--color-error);
+        background-color: var(--fondo-error);
+    }
+
+    &[aria-invalid="false"] {
+        border: 2px solid var(--color-ok);
+        background-color: var(--fondo-ok);
+    }
+}
