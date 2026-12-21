@@ -1,0 +1,50 @@
+{
+  "devDependencies": {
+    "sharp-cli": "^6.1.2"
+  },
+  "name": "flexbox",
+  "version": "1.0.0",
+  "description": "Sitio: https://yonolisdelmonte.github.io/web/",
+  "main": "index.js",
+  "dependencies": {
+    "ansi-regex": "^5.0.1",
+    "ansi-styles": "^4.3.0",
+    "balanced-match": "^4.0.4",
+    "brace-expansion": "^5.1.6",
+    "cliui": "^8.0.1",
+    "color-convert": "^2.0.1",
+    "color-name": "^1.1.4",
+    "detect-libc": "^2.1.2",
+    "emoji-regex": "^8.0.0",
+    "escalade": "^3.2.0",
+    "get-caller-file": "^2.0.5",
+    "glob": "^15.0.9",
+    "is-fullwidth-code-point": "^3.0.0",
+    "minimatch": "^11.0.20",
+    "path-scurry": "^4.1.4",
+    "require-directory": "^2.1.1",
+    "semver": "^7.8.6",
+    "sharp": "^0.35.6",
+    "string-width": "^4.2.3",
+    "strip-ansi": "^6.0.1",
+    "wrap-ansi": "^7.0.0",
+    "y18n": "^5.0.8",
+    "yargs": "^17.7.3",
+    "yargs-parser": "^21.1.1"
+  },
+    "scripts": {
+    "webp": "sharp -i \"assets/img/originals/*\" -o \"assets/img/playa/{name}.webp\" -f webp -q 85 --effort 6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YonolisDelmonte/flexbox.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/YonolisDelmonte/flexbox/issues"
+  },
+  "homepage": "https://github.com/YonolisDelmonte/flexbox#readme"
+}
