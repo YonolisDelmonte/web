@@ -355,3 +355,20 @@ function iniciar() {
 }
 
 iniciar();
+
+const formulario = document.getElementById("buscador");
+const entrada = document.getElementById("direccion");
+const mapa = document.getElementById("mapa");
+
+const mostrarMapa = () => {
+    // encodeURIComponent convierte espacios, comas y tildes para la URL
+    const lugar = encodeURIComponent(entrada.value);
+    mapa.src = `https://www.google.com/maps?q=${lugar}&output=embed`;
+};
+
+formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault(); // evita que se recargue la página
+    mostrarMapa();
+});
+
+mostrarMapa(); // mapa inicial

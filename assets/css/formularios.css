@@ -244,3 +244,38 @@ form.form {
         background-color: var(--fondo-ok);
     }
 }
+
+:root {
+    color-scheme: light dark;
+}
+body {
+    max-width: 800px;
+    margin: auto;
+    padding: 1rem;
+    font-family: system-ui, sans-serif;
+}
+form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem;
+}
+iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+figure {
+    margin: 0;
+}
+
+noscript {
+    .buscador,
+    .mapa {
+        display: none;
+    }
+}

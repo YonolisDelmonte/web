@@ -1,0 +1,114 @@
+@charset "UTF-8";
+
+/* Página "Formulario enviado". Todo cuelga de .enviado para no afectar al menú ni al pie */
+.enviado {
+    --acento: #1f7a5a;
+    --tinta: #1c2a33;
+    --suave: #51616b;
+
+    box-sizing: border-box;
+    width: min(100% - 2rem, 34rem);
+    margin: clamp(2rem, 8vh, 5rem) auto;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    background: white;
+    color: var(--tinta);
+    border-top: 6px solid var(--acento);
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.25);
+    text-align: center;
+    animation: entrar 0.6s ease-out both;
+
+    & svg {
+        width: 5rem;
+        height: 5rem;
+        fill: none;
+        stroke: var(--acento);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        /* pathLength="1" en el SVG permite "dibujar" cada trazo */
+        & * {
+            stroke-dasharray: 1;
+            animation: trazar 0.7s 0.3s ease-out both;
+        }
+
+        & path {
+            animation-delay: 0.8s;
+        }
+    }
+
+    & h2 {
+        margin: 1rem 0 0.5rem;
+        color: inherit;
+        font-size: clamp(1.6rem, 5vw, 2.25rem);
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    & p {
+        margin: 0 auto 2rem;
+        max-width: 26rem;
+        color: var(--suave);
+        line-height: 1.6;
+    }
+
+    & .acciones {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    & .boton {
+        padding: 0.75rem 1.5rem;
+        border: 2px solid var(--acento);
+        border-radius: 999px;
+        color: var(--acento);
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+            transform 0.2s,
+            background-color 0.2s;
+
+        &:hover {
+            transform: translateY(-2px);
+            background-color: #e6f4ee;
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--tinta);
+            outline-offset: 3px;
+        }
+    }
+
+    & .boton.principal-boton {
+        background-color: var(--acento);
+        color: white;
+
+        &:hover {
+            background-color: #17604a;
+        }
+    }
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+}
+
+@keyframes trazar {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enviado,
+    .enviado * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
